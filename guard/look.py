@@ -273,7 +273,7 @@ def decide(verdicts):
     """three runs -> one status. Stopping needs all of them, sending needs two."""
     if len(verdicts) == 1:
         return verdicts[0]
-    if all(v == "stop" for v in verdicts):
+    if len(verdicts) >= 3 and all(v == "stop" for v in verdicts):       # a missing run is not a yes
         return "stop"
     return "send" if "stop" not in verdicts and verdicts.count("send") >= 2 else "cant_tell"
 

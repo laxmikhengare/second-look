@@ -66,7 +66,11 @@ def count(c, mode, kind, zone=None, from_time=None, to_time=None):
 def watched(c, zone, from_time, to_time, mode="real", day="2018-03-07", kind="people", until=None, longest_gap=60):
     """when could this place really be watched between two times? -> {"pictures", "gaps": [(from, to)], "complete", "text"}"""
     a, b = (dt.datetime.fromisoformat(f"{day}T{t if len(t) > 5 else t + s}") for t, s in ((from_time, ":00"), (to_time, ":59" if from_time == to_time else ":00")))
+    if until and a > until:
+        return {"pictures": 0, "gaps": [], "complete": False, "text": f"That time is later than this alert ({until:%H:%M:%S}). Ask about earlier times."}
     b = min(b, until) if until else b
+    if b < a:
+        raise ValueError("to_time is before from_time")
     col = "people_ok" if kind == "people" else "vehicles_ok"
     rows = c.execute(f"SELECT f.t, f.drone FROM frames f JOIN visible v ON v.frame_id = f.id WHERE f.mode = ? AND v.zone = ? AND v.{col} = 1 AND f.t >= ? AND f.t <= ? ORDER BY f.t",
                      (mode, zone, (a - dt.timedelta(seconds=longest_gap)).isoformat(), (b + dt.timedelta(seconds=0 if until and b >= until else longest_gap)).isoformat())).fetchall()

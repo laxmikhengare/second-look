@@ -1,0 +1,164 @@
+{
+ "vehicle_stays@D1-104727/2673": {
+  "label": "A",
+  "note": "Pickup in the no-parking loop for 5+ minutes, nothing explains it",
+  "at": "2026-12-27T15:36:00",
+  "by": "user first, note by Claude"
+ },
+ "people_stay@D1-104850#near/2464": {
+  "label": "B",
+  "note": "People walking along the footpath",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "vehicle_stays@D2-104953/897": {
+  "label": "B",
+  "note": "White utility box, not a vehicle",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D1-105039/407": {
+  "label": "B",
+  "note": "The marked spot is a red road sign, not a person",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D1-105114/1279": {
+  "label": "B",
+  "note": "Different groups walking past on the pavement",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D2-105158/2924": {
+  "label": "B",
+  "note": "Red fire hydrant",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-105519/2959": {
+  "label": "B",
+  "note": "Red fire hydrant",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D1-105629#near/2929": {
+  "label": "B",
+  "note": "One person walking through the car park",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-105727/374": {
+  "label": "B",
+  "note": "People standing by the bench at the bus station",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D2-105907/1726": {
+  "label": "B",
+  "note": "Different people passing: one walking, one cycling",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-105932#near/198": {
+  "label": "B",
+  "note": "Someone sitting on the bench at the bus station",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D1-110121/1033": {
+  "label": "B",
+  "note": "Road work: yellow vests, cones, white pickup",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D1-110432/101": {
+  "label": "B",
+  "note": "Only grass and the hydrant",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "vehicle_stays@D1-110826/1023": {
+  "label": "B",
+  "note": "White pickup belongs to the road work",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "vehicle_stays@D2-110828/1191": {
+  "label": "B",
+  "note": "White utility box",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-111000/1516": {
+  "label": "B",
+  "note": "Road work, people upright and working",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-111042/1360": {
+  "label": "B",
+  "note": "Road work, people upright and working",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-111050/578": {
+  "label": "B",
+  "note": "People standing and sitting at the bus station, one with a case",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D2-111123/1485": {
+  "label": "B",
+  "note": "Road work",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-111140/1526": {
+  "label": "B",
+  "note": "Road work, people upright",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D2-111157#near/2100": {
+  "label": "B",
+  "note": "Three people walking on the footpath",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-111413/3441": {
+  "label": "B",
+  "note": "Red fire hydrant",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-111553#near/1451": {
+  "label": "B",
+  "note": "Small group standing together by the path at the bus station",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "crowd@D2-111725/1827": {
+  "label": "B",
+  "note": "A long line of people walking past on the pavement",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "vehicle_stays@D2-111733/2793": {
+  "label": "A",
+  "note": "Same pickup, 35 minutes in a no-parking loop",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "vehicle_stays@D1-111821/1690": {
+  "label": "A",
+  "note": "Same pickup again",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "vehicle_stays@D2-112045#near/1226": {
+  "label": "B",
+  "note": "Car just stopped behind another, about a minute, drop-off is allowed",
+  "at": "2026-12-27T15:47:22",
+  "by": "proposed by Claude, approved by the user"
+ }
+}
