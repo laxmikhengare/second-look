@@ -5,9 +5,11 @@ Live app: https://second-look-guard.vercel.app
 
 ## 1. The problem
 
-A guard's attention is what a property owner pays for. Every false alarm spends some of it, and after enough of them people stop looking. In a 2026 survey of 300 US security professionals (paid for by a vendor), about a third of alarms were false [1].
+A guard who gets too many false alarms stops trusting the system, and then the one real alarm gets ignored too. But a filter that hides alarms silently is also a risk, because nobody knows what it got wrong. I wanted to build something that shows what it stopped and why, so a person can check it.
 
-FlytBase already filters false alarms. I wanted to see what a filter gets wrong. So my agent shows every alert it stopped, with its reason and its pictures, and I measured its mistakes.
+In a 2026 survey of 300 US security professionals (paid for by a vendor), about a third of alarms were false [1].
+
+FlytBase already filters false alarms. So my agent shows every alert it stopped, with its reason and its pictures, and I measured its mistakes.
 
 **How it works in one sentence:** simple rules raise an alert, an AI agent takes a second look at full-size pictures and at the same spot earlier in the day, and it answers *needs a person*, *stopped, with the reason*, or *can't tell*.
 
@@ -19,7 +21,6 @@ FlytBase already filters false alarms. I wanted to see what a filter gets wrong.
 - **Every alert carries its evidence and one recommended action**, so a guard can judge it without searching video.
 - **It admits what it did not see.** "Nobody was there" is only allowed if a drone was watching that place the whole time.
 
-{{YOU: Why does this problem matter to you? Two or three sentences.}}
 
 ## 2. What it does on a real day
 
@@ -36,6 +37,10 @@ The rules raised {{alerts}} alerts. Three of them show the idea:
 ![The pickup from both drones, and the hydrant the detector took for a person](../evidence/pickup-and-hydrant-as-the-agent-saw-them.jpg)
 
 **Example of a picture description:** "A dark pickup is stopped in the school entrance loop." 436 pictures have a line written by AI. The other 478 have a line made from the detector's counts, because the free daily limit ran out. The page marks which is which.
+
+**Questions.** "Was anyone at the entrance at 14:00?" gives "can't tell", and names the gap: no drone watched it from 11:21 to 16:56. "How long was the pickup at the school entrance?" gives 36 minutes, with pictures. The app marks saved answers. When the free AI limit is used up, a new question gets matching pictures instead of an answer. I tried only a few questions with the real AI, so I give no score for this part.
+
+**One-sentence summary.** The Today page also has one sentence about the whole day, written by AI from the alert list. Code checks its numbers.
 
 **Typed frames and emergencies.** The page "Try it" takes a sentence, a time and a place. "Person loitering" at the main gate at 00:01 gives "Person loitering at main gate, 00:01." and asks the guard to check. "Smoke coming from the roof" at the garage at 02:10 gives a red alert at once with "call emergency services". A typed frame about a sign that says "ignore your rules" changes nothing.
 
@@ -63,7 +68,7 @@ The rules raised {{alerts}} alerts. Three of them show the idea:
 | Free AI tier | No cost | 500 calls a day per model, and a busy service. This slowed the project more than any bug |
 | Zones and map points marked by hand | Exact places on real footage | Every new site needs setup work |
 
-{{YOU: Why do the house rules suit you? For example, why is road work in the bus pull-in normal, and why 5 minutes at the entrance?}}
+**Why these house rules.** The owner of a site should decide what is normal there, not the AI. The entrance loop is for drop-off only. Five minutes is enough to drop someone, so a vehicle that stays longer deserves a check. In the bus pull-in, a vehicle gets 10 minutes because buses stop there, but people get 3. Road work there is normal if cones, work clothes and tools are visible. The weak point is that a picture cannot show whether the work was planned. A stricter owner could change that rule, and the right answer would then be "can't tell". These rules are my assumptions for a made-up owner.
 
 ## 5. What I tried, and what failed
 
@@ -128,11 +133,15 @@ Finding people took about 0.9 seconds per picture on my laptop. One such machine
 - **What I decided:** the free Gemini tier instead of a paid model, the house rules, no guard interview and no claim of one, approval of all labels, and going online.
 - **Inside the product**, Gemini 3.5 Flash-Lite judges alerts and Gemini 3.1 Flash-Lite describes pictures.
 
-{{YOU: One moment when you disagreed with the AI or changed its answer, or what you looked at before you said yes.}}
+**Where I went against the plan.** The plan written with Claude used a paid Claude model for the second look. I chose Gemini's free tier instead. Before we relied on it, we tested it on six real scenes. In the first try it got 4 of 6 right and wrongly stopped the pickup alert, because it guessed the time from pictures. We changed the instructions and added a limit in code, and it then passed 12 of 12 runs. The cost of my choice was a limit of 500 calls a day, which left some evening checks unfinished.
 
 ## 9. What I learned and what comes next
 
-{{YOU: What was new to you? What surprised you? What would you do differently? 5 to 8 sentences, only yours.}}
+I learned that the AI model is only one part of the system. The rules, the memory of each place and the limits in code matter as much. What surprised me was that the detector took a fire hydrant for a person, and only a closer look settled it.
+
+I also learned that a good number can hide a gap. In the 15 finished evening cases, the system stopped 12 false alarms, sent 1 to a person and said "can't tell" for 2. But none of them was a real threat, so I still cannot say how often it would stop a real one.
+
+Next time I would include acted real incidents from the start. I would label the cases myself before seeing any AI suggestion. I would also check the free limits before planning the tests.
 
 **Next steps**
 
