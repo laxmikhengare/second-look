@@ -160,5 +160,149 @@
   "note": "Car just stopped behind another, about a minute, drop-off is allowed",
   "at": "2026-12-27T15:47:22",
   "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D2-165718#near/2636": {
+  "label": "B",
+  "note": "Different people walking along the road, nobody stays",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D2-165915/1832": {
+  "label": "B",
+  "note": "Road crew: yellow vests, helmets, cones, digging",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "vehicle_stays@D2-165915/1532": {
+  "label": "B",
+  "note": "Stone structure on the lawn, not a vehicle",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "vehicle_stays@D2-165915/1644": {
+  "label": "B",
+  "note": "White pickup of the road crew, next to their cones",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D2-170038/1444": {
+  "label": "B",
+  "note": "Different people walking past on the pavement",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-170112/3198": {
+  "label": "B",
+  "note": "Red fire hydrant",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-170227#near/593": {
+  "label": "B",
+  "note": "People waiting at the bus station, a bus is there",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "vehicle_stays@D2-170729/2773": {
+  "label": "B",
+  "note": "Pickup of the road crew, workers in vests at the back",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D2-170917/1846": {
+  "label": "B",
+  "note": "Same road crew still working",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "vehicle_stays@D2-170959/1425": {
+  "label": "B",
+  "note": "Close call: two cars one after the other. The dark car was there about 9 minutes and left; the silver one came about a minute before",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-171147#near/831": {
+  "label": "B",
+  "note": "People at the bus station door with luggage",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-171254/3434": {
+  "label": "B",
+  "note": "Red fire hydrant",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "vehicle_stays@D2-171931/2604": {
+  "label": "B",
+  "note": "Close call: pickup in the no-parking loop, but workers in vests are at it and cones are in the back",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D1-172331#near/3201": {
+  "label": "B",
+  "note": "Person standing next to a car in the car park for about a minute",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D1-172609/2501": {
+  "label": "B",
+  "note": "Road crew setting out cones and working",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "vehicle_stays@D1-172617/2525": {
+  "label": "B",
+  "note": "Pickup of the road crew, cones and workers beside it",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D1-172651/2513": {
+  "label": "B",
+  "note": "Different people walking past on the pavement",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D1-172938#near/3207": {
+  "label": "B",
+  "note": "Road crew working behind cones",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D2-173321/1640": {
+  "label": "B",
+  "note": "People at a car that has just stopped, others walking past",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "vehicle_stays@D2-173402/1900": {
+  "label": "B",
+  "note": "Stone structure on the lawn, not a vehicle",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-173616/2014": {
+  "label": "B",
+  "note": "Road crew standing by their pickup",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "people_stay@D2-173616/1988": {
+  "label": "B",
+  "note": "Same road crew by their pickup",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "person_still@D2-173658/2005": {
+  "label": "B",
+  "note": "Road crew standing by their pickup",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
+ },
+ "vehicle_stays@D2-173731#near/1797": {
+  "label": "B",
+  "note": "Cars stopping for about a minute, people getting in or out",
+  "at": "2026-12-27T16:31:16",
+  "by": "proposed by Claude, approved by the user"
  }
 }
