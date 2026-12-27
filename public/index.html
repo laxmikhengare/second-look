@@ -1,1 +1,87 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Second Look</title><p>Second Look: hosting test.</p></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Simple rules raise alerts on drone pictures. A second look decides which ones need a person, and shows why.">
+<title>Second Look</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/day.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the alerts</a>
+<header>
+  <h1>Second Look</h1>
+  <label class="day">Day
+    <select id="mode">
+      <option value="real">Training campus, 7 March 2018</option>
+      <option value="simulated">Simulated day and night (typed frames)</option>
+    </select>
+  </label>
+  <nav aria-label="Pages">
+    <a href="#today" data-tab="today">Today</a>
+    <a href="#search" data-tab="search">Search</a>
+  </nav>
+</header>
+
+<main id="main" tabindex="-1">
+  <section id="today" aria-label="Today">
+    <div class="top">
+      <p id="headline" class="headline">Loading the day…</p>
+      <p id="subline" class="quiet"></p>
+    </div>
+    <div class="columns">
+      <div id="list" class="list" role="region" aria-label="Alerts"></div>
+      <div class="middle">
+        <div id="stage" class="stage">
+          <img id="picture" alt="" width="1280" height="720" hidden>
+          <svg id="marks" viewBox="0 0 3840 2160" aria-hidden="true"></svg>
+          <div id="typed" class="typed" hidden></div>
+        </div>
+        <div class="under">
+          <div class="bar">
+            <button id="prev" aria-label="Previous picture">‹</button>
+            <button id="next" aria-label="Next picture">›</button>
+            <span id="facts" class="mono"></span>
+            <label class="check"><input type="checkbox" id="showboxes" checked> Boxes</label>
+          </div>
+          <p id="caption"></p>
+          <button id="back" class="link" hidden>Back to the alert's picture</button>
+        </div>
+        <div id="timeline" class="timeline"></div>
+        <p id="timenote" class="quiet small"></p>
+      </div>
+      <article id="detail" class="detail" aria-label="The chosen alert"></article>
+    </div>
+  </section>
+
+  <section id="search" aria-label="Search" hidden>
+    <form id="form" autocomplete="off">
+      <label class="wide">Words <input name="q" maxlength="100" placeholder="yellow vests, cones, pickup…"></label>
+      <label>Object <select name="kind"></select></label>
+      <label>Place <select name="zone"></select></label>
+      <label>Colour <input name="colour" maxlength="20" pattern="[A-Za-z\-]*" list="colours" placeholder="any"></label>
+      <datalist id="colours"><option>white<option>yellow<option>dark<option>red<option>blue<option>orange<option>grey<option>black</datalist>
+      <label>From <input name="from" type="time"></label>
+      <label>To <input name="to" type="time"></label>
+      <button class="main">Search</button>
+      <button type="button" id="trucks">Show all truck events</button>
+      <button type="button" id="log">Show the plain log</button>
+      <button type="reset" class="link">Clear</button>
+    </form>
+    <p id="found" role="status"></p>
+    <div id="results"></div>
+    <button id="more" hidden>Show more</button>
+  </section>
+</main>
+
+<dialog id="big" aria-label="Larger picture"><form method="dialog"><button aria-label="Close">Close</button></form><img id="bigimg" alt=""><p id="bigtext"></p></dialog>
+<p id="say" class="hidden" role="status" aria-live="polite"></p>
+<footer>Pictures: <a href="https://mevadata.org" rel="noreferrer">MEVA dataset</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>, filmed with actors at a training site; made smaller, with boxes and outlines drawn on top. Telemetry, house rules and the night scene are simulated.</footer>
+<noscript>This page needs JavaScript.</noscript>
+</body>
+</html>

@@ -75,3 +75,13 @@ Format: time (IST) · what we wanted · what happened · what was wrong · what 
 - **15:47 · Gap found by a test:** two "stop" answers were enough if the third run was missing. Now all three are needed.
 - **15:58 · Free limit reached:** 500 requests per model per day. 3.1 Flash-Lite is used up until about 13:30 on Monday. 436 of 841 usable pictures (every second one, morning and evening) have an AI description; the rest keep the template sentence.
 - **16:00 · Frozen rules run once on the evening.** 18 alerts to judge plus 6 near alerts; 20 count. Nobody has looked at them, no AI verdict exists. The user labels these without seeing a proposal.
+- **16:05 · Second key.** The user supplied a second Gemini key. It answers, but 3.1 Flash-Lite reports the same used-up limit of 500 a day, so it seems to belong to the same Google project: no extra quota.
+- **16:06 · Morning second looks finished: 81 runs, none failed.** Of 27 alerts, 24 ended as labelled (3 pickup alerts sent, 21 stopped). Two harmless ones ended as "can't tell" because the runs disagreed (A05 walkers; A12, where two runs took the hydrant for a sitting person). One harmless one was sent (N37, a car dropping off for about a minute; a near alert). No real alert was stopped, but the only real one in the morning is the pickup. These alerts were partly used to build the prompt, so this is NOT the accuracy number.
+- **Odd reason seen:** A21 was stopped as "a cornhole board with a bean bag". The label says otherwise; the verdict is right, the named object is probably wrong.
+- **Decision (Claude Code):** the prompt stays as it is. The results are good enough, and a rerun would use free calls that the evening test needs.
+
+## 27 December, Phase 4: website version 1
+
+- `build_site.py` writes the website files and `data/site.db`, a copy of the index for the server. Evening pictures, alerts and descriptions are left out until the tag `ai-frozen` exists; the script refuses otherwise and a test checks it. 504 pictures, upload about 35 MB.
+- **Today** and **Search** tabs, timeline, agree/disagree (saved in the visitor's browser), simulated day. 81 tests pass. Every alert was opened in a real browser with the live security headers: all pictures load, no errors; checked at 1440 and 390 px wide. First view about 0.5 MB.
+- **Bugs found this way:** the timeline was drawn before a picture was chosen, so the page did not load; the empty search said "nobody was watching" in the evening, which is untrue.

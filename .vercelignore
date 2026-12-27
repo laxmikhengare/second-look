@@ -12,3 +12,5 @@ pipeline/*
 simulated
 requirements-dev.txt
 **/__pycache__
+data/guard.db
+data/*.tmp

@@ -8,3 +8,6 @@ node_modules/
 .DS_Store
 .vercel
 data/
+public/frames/
+public/crops/
+public/data/
