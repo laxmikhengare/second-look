@@ -120,29 +120,29 @@ def check(a, desk, question):
     return {"status": status, "text": text, "frames": ids, "extra": sorted(extra)}, wrong
 
 
-def ask(question, c, mode, zones, history=(), models=MODELS, tries=2):
+def ask(question, c, mode, zones, history=(), models=MODELS, tries=2, wait=20):
     """-> {"status", "text", "frames", "steps", "seconds", "model"}. Raises llm.AIOff when no model can be used."""
     off = None
     for m in models:
         try:
-            return _ask(question, c, mode, zones, history, m, tries)
+            return _ask(question, c, mode, zones, history, m, tries, wait)
         except llm.AIOff as e:
             off = e
     raise off or llm.AIOff("no model")
 
 
-def _ask(question, c, mode, zones, history, model, tries):
+def _ask(question, c, mode, zones, history, model, tries, wait):
     t0, desk = time.time(), Desk(c, mode, zones)
     about = "The day is 7 March 2018. " + ("Two drones took one picture about every 8 seconds while they flew. " if mode == "real" else "Everything on this day is simulated: typed sentences instead of pictures. ")
     talk = "".join(f"Earlier question: {h['question'][:300]}\nEarlier answer: {h['text'][:400]}\n" for h in list(history)[-3:])
     contents = [types.Content(role="user", parts=[types.Part.from_text(text=f"{about}Places: {', '.join(zones.values())}.\n{talk}QUESTION: {json.dumps(question)}")])]
     decl, last_answer, refused = tools(mode, zones), None, 0
     for n in range(1, ROUNDS + 1):
-        last = n == ROUNDS or time.time() - t0 > SECONDS - 12
+        last = n == ROUNDS or time.time() - t0 > (SECONDS - 12) * wait / 20
         r, info = llm.call(contents, types.GenerateContentConfig(
             system_instruction=SYSTEM, tools=decl, max_output_tokens=4000, thinking_config=types.ThinkingConfig(thinking_level="LOW"),
             tool_config=types.ToolConfig(function_calling_config=types.FunctionCallingConfig(mode="ANY", allowed_function_names=["answer"] if last else None)),
-            http_options=types.HttpOptions(timeout=20_000), automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True)), "ask", question[:60], model, tries)
+            http_options=types.HttpOptions(timeout=wait * 1000), automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True)), "ask", question[:60], model, tries)
         fc = r.function_calls or []
         if not fc:
             break

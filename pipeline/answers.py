@@ -13,13 +13,17 @@ QUESTIONS = {
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--model"); p.add_argument("--fresh", action="store_true")
+    p.add_argument("--model"); p.add_argument("--fresh", action="store_true"); p.add_argument("--questions-only", action="store_true")
     p = p.parse_args()
     models = (p.model,) if p.model else ask.MODELS
     out, c = ROOT / "public/data/answers.json", db.connect(ROOT / "data/site.db")
     day, night = (json.loads((ROOT / f"public/data/{n}.json").read_text()) for n in ("day", "night"))
     zones = {"real": {k: z["name"] for k, z in day["zones"].items()}, "simulated": night["zones"]}
     a = {"summary": {}, "answers": {}} if p.fresh or not out.exists() else json.loads(out.read_text())
+    a["questions"] = QUESTIONS                                   # shown on the page even when an answer is not there yet
+    out.write_text(json.dumps(a, ensure_ascii=False, indent=1))
+    if p.questions_only:
+        raise SystemExit
     for m, qs in QUESTIONS.items():
         if a["summary"].get(m, {}).get("by") in (None, "template"):
             a["summary"][m] = ask.summary(c, m, zones[m], models)
@@ -28,7 +32,7 @@ if __name__ == "__main__":
         for q in qs:
             if q not in have:
                 try:
-                    r = ask.ask(q, c, m, zones[m], models=models, tries=4)
+                    r = ask.ask(q, c, m, zones[m], models=models, tries=4, wait=80)
                 except llm.AIOff as e:
                     print("no answer yet:", q, "|", e)
                     continue

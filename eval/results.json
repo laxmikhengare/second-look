@@ -1,0 +1,1513 @@
+{
+ "morning": {
+  "rows": [
+   {
+    "id": "A02",
+    "text": "Vehicle stopped at School entrance loop, 10:47. There since at least 10:42.",
+    "near": false,
+    "showcase": "pickup",
+    "label": "A",
+    "note": "Pickup in the no-parking loop for 5+ minutes, nothing explains it",
+    "status": "send",
+    "runs": [
+     "send",
+     "send",
+     "send"
+    ],
+    "reasons": [
+     "Dark pickup truck parked in the drop-off loop for over five minutes, violating the no-parking rule with no activity visible.",
+     "A vehicle has been stationary in the school entrance loop for over five minutes, violating the drop-off only rule.",
+     "A dark pickup truck has been standing in the school entrance loop for over 5 minutes, violating the no-parking rule."
+    ],
+    "failed": 0,
+    "seconds": [
+     21.7,
+     18.6,
+     7.3
+    ],
+    "paid_price_usd": 0.0154,
+    "frame": "D1-104727"
+   },
+   {
+    "id": "N01",
+    "text": "2 people staying at Front lawn and footpath, 10:48. There since 10:47.",
+    "near": true,
+    "showcase": null,
+    "label": "B",
+    "note": "People walking along the footpath",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "People are simply walking along the footpath, which is permitted.",
+     "People are simply walking along the footpath as pedestrians.",
+     "People are simply walking along the footpath, which is permitted by the house rule."
+    ],
+    "failed": 0,
+    "seconds": [
+     36.8,
+     64.6,
+     57.2
+    ],
+    "paid_price_usd": 0.01856,
+    "frame": "D1-104850"
+   },
+   {
+    "id": "A03",
+    "text": "Vehicle stopped at Front lawn and footpath, 10:49. There since 10:46.",
+    "near": false,
+    "showcase": "utility box",
+    "label": "B",
+    "note": "White utility box, not a vehicle",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "The marked spot contains stationary utility equipment on the lawn, not a vehicle.",
+     "The marked object is stationary utility equipment on the lawn, not a vehicle.",
+     "The marked spot is a permanent concrete utility structure on the lawn, not a vehicle."
+    ],
+    "failed": 0,
+    "seconds": [
+     23.9,
+     22.5,
+     24.6
+    ],
+    "paid_price_usd": 0.01304,
+    "frame": "D2-104953"
+   },
+   {
+    "id": "A04",
+    "text": "2 people staying at Car-park road, 10:50. There since 10:47.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "The marked spot is a red road sign, not a person",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "The marked red object is a small traffic cone or road marker present throughout, not a person staying in the roadway.",
+     "The alert is a false positive caused by a static red cone or marker on the ground, with no people present.",
+     "The alert was triggered by a red lens artifact on drone 1, while drone 2's views confirm the area is completely empty."
+    ],
+    "failed": 0,
+    "seconds": [
+     92.6,
+     74.3,
+     58.7
+    ],
+    "paid_price_usd": 0.02769,
+    "frame": "D1-105039"
+   },
+   {
+    "id": "A05",
+    "text": "4 people staying at Bus pull-in, 10:51. There since 10:48.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "Different groups walking past on the pavement",
+    "status": "cant_tell",
+    "runs": [
+     "stop",
+     "send",
+     "stop"
+    ],
+    "reasons": [
+     "People are standing and waiting near the bus pull-in, which is normal passenger behavior at a bus stop and harmless activity.",
+     "People have remained standing in the bus pull-in for over three minutes, violating the stay limit rule. No bus or road work is present.",
+     "People standing on the pavement and waiting by the bus pull-in is a harmless, normal activity."
+    ],
+    "failed": 0,
+    "seconds": [
+     64.3,
+     76.2,
+     73.3
+    ],
+    "paid_price_usd": 0.02429,
+    "frame": "D1-105114"
+   },
+   {
+    "id": "A06",
+    "text": "Person staying at Grass between the car parks, 10:51. There since 10:46.",
+    "near": false,
+    "showcase": "hydrant",
+    "label": "B",
+    "note": "Red fire hydrant",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "The marked object is a red fire hydrant on a concrete pad, not a person.",
+     "The marked object is a red fire hydrant on a concrete pad, not a person.",
+     "The marked spot contains a red fire hydrant on a concrete pad, not a person."
+    ],
+    "failed": 0,
+    "seconds": [
+     9.4,
+     62.1,
+     34.2
+    ],
+    "paid_price_usd": 0.01091,
+    "frame": "D2-105158"
+   },
+   {
+    "id": "A07",
+    "text": "Person not moving at Grass between the car parks, 10:55. There since 10:49, may need help.",
+    "near": false,
+    "showcase": "hydrant",
+    "label": "B",
+    "note": "Red fire hydrant",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "The marked spot is a red fire hydrant on a concrete pad, not a person.",
+     "The rule mistook a stationary red fire hydrant for a person.",
+     "The marked spot contains a red fire hydrant, not a person."
+    ],
+    "failed": 0,
+    "seconds": [
+     55.6,
+     33.5,
+     18.2
+    ],
+    "paid_price_usd": 0.01345,
+    "frame": "D2-105519"
+   },
+   {
+    "id": "N07",
+    "text": "Person staying at Upper car park, 10:56. There since 10:55.",
+    "near": true,
+    "showcase": null,
+    "label": "B",
+    "note": "One person walking through the car park",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "A person is simply walking through the car park near parked vehicles with no signs of tampering or suspicious behavior.",
+     "A person walking normally through the parking lot near parked cars.",
+     "A person is simply walking through the parking lot near parked cars, which is a normal, harmless activity."
+    ],
+    "failed": 0,
+    "seconds": [
+     44.9,
+     18.4,
+     66.2
+    ],
+    "paid_price_usd": 0.01508,
+    "frame": "D1-105629"
+   },
+   {
+    "id": "A09",
+    "text": "Person not moving at Bus station, 10:57. There since 10:52, may need help.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "People standing by the bench at the bus station",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "People are standing and sitting outside the bus station waiting, which is normal and permitted here.",
+     "People are calmly standing and sitting outside the bus station waiting, which is normal daytime activity per house rules.",
+     "People are standing and sitting outside the bus station waiting for a bus, which is normal daytime activity and shows no signs of distress."
+    ],
+    "failed": 0,
+    "seconds": [
+     12.1,
+     21.4,
+     17.7
+    ],
+    "paid_price_usd": 0.01217,
+    "frame": "D2-105727"
+   },
+   {
+    "id": "A10",
+    "text": "Person staying at Car-park road, 10:59. There since 10:56.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "Different people passing: one walking, one cycling",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "Normal pedestrian traffic walking and carrying luggage across the road. No one is staying or loitering.",
+     "A person is slowly walking along the sidewalk with luggage, which triggered the duration rule harmlessly.",
+     "Pedestrians are walking along the sidewalk and crossing the road, which is normal pedestrian traffic and not malicious loitering."
+    ],
+    "failed": 0,
+    "seconds": [
+     69.3,
+     15.9,
+     100.3
+    ],
+    "paid_price_usd": 0.01871,
+    "frame": "D2-105907"
+   },
+   {
+    "id": "N13",
+    "text": "Person not moving at Bus station, 10:59. There since 10:57, may need help.",
+    "near": true,
+    "showcase": null,
+    "label": "B",
+    "note": "Someone sitting on the bench at the bus station",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "Two people are normally waiting at the bus station during the day, sitting and standing by the bench without any signs of distress.",
+     "People waiting for buses at the bus station during the day is normal behavior according to house rules.",
+     "People waiting for buses at a bus station is normal daytime activity."
+    ],
+    "failed": 0,
+    "seconds": [
+     79.6,
+     36.5,
+     50.3
+    ],
+    "paid_price_usd": 0.01862,
+    "frame": "D2-105932"
+   },
+   {
+    "id": "A11",
+    "text": "2 people staying at Bus pull-in, 11:01. Still there since 10:48.",
+    "near": false,
+    "showcase": "road crew",
+    "label": "B",
+    "note": "Road work: yellow vests, cones, white pickup",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "Road work with people in high-visibility vests and cones is normal here.",
+     "Road workers in high-visibility vests with cones are performing normal maintenance work in the pull-in area.",
+     "Road workers in high-visibility vests and safety cones are conducting normal road work in the bus pull-in area."
+    ],
+    "failed": 0,
+    "seconds": [
+     61.3,
+     48.9,
+     75.0
+    ],
+    "paid_price_usd": 0.01193,
+    "frame": "D1-110121"
+   },
+   {
+    "id": "A12",
+    "text": "Person staying at Grass between the car parks, 11:04. There since 10:59.",
+    "near": false,
+    "showcase": "hydrant",
+    "label": "B",
+    "note": "Only grass and the hydrant",
+    "status": "cant_tell",
+    "runs": [
+     "send",
+     "stop",
+     "send"
+    ],
+    "reasons": [
+     "A person is sitting on a concrete slab in the grass for over five minutes, violating the house rule that nobody needs to be here.",
+     "The rule mistook a red fire hydrant on a concrete slab for a person.",
+     "A person has been sitting on a concrete slab in the restricted grass area for over 5 minutes without any apparent work purpose."
+    ],
+    "failed": 0,
+    "seconds": [
+     87.7,
+     110.9,
+     22.9
+    ],
+    "paid_price_usd": 0.01967,
+    "frame": "D1-110432"
+   },
+   {
+    "id": "A13",
+    "text": "Vehicle stopped at Bus pull-in, 11:08. There since 10:58.",
+    "near": false,
+    "showcase": "road crew",
+    "label": "B",
+    "note": "White pickup belongs to the road work",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "A white pickup truck is parked in the bus pull-in with traffic cones and people in yellow vests doing road work, which is normal.",
+     "Road work vehicle parked with workers in yellow vests, cones, and tools, which is normal here.",
+     "Road work is ongoing with cones and workers in high-visibility vests; the vehicle is part of the maintenance work."
+    ],
+    "failed": 0,
+    "seconds": [
+     33.6,
+     15.1,
+     26.4
+    ],
+    "paid_price_usd": 0.02264,
+    "frame": "D1-110826"
+   },
+   {
+    "id": "A14",
+    "text": "Vehicle stopped at Front lawn and footpath, 11:08. There since 11:05.",
+    "near": false,
+    "showcase": "utility box",
+    "label": "B",
+    "note": "White utility box",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "The alert is a false positive triggered by permanent concrete utility structures on the lawn, not a vehicle.",
+     "The marked object is a permanent utility box on the lawn, not a vehicle.",
+     "The alert misidentified a stationary concrete utility structure on the lawn as a vehicle."
+    ],
+    "failed": 0,
+    "seconds": [
+     35.1,
+     50.0,
+     101.5
+    ],
+    "paid_price_usd": 0.01581,
+    "frame": "D2-110828"
+   },
+   {
+    "id": "A15",
+    "text": "Person not moving at Bus pull-in, 11:10. There since 11:04, may need help.",
+    "near": false,
+    "showcase": "road crew",
+    "label": "B",
+    "note": "Road work, people upright and working",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "Routine road work with cones, work clothes, and a utility vehicle is visible, which is normal for this area.",
+     "Workers in yellow vests are performing road work with cones and a truck, which is normal here.",
+     "Road workers wearing high-visibility vests and working around cones and a truck are carrying out normal road work."
+    ],
+    "failed": 0,
+    "seconds": [
+     20.8,
+     82.0,
+     48.7
+    ],
+    "paid_price_usd": 0.01948,
+    "frame": "D2-111000"
+   },
+   {
+    "id": "A16",
+    "text": "Person not moving at Bus pull-in, 11:10. There since 11:05, may need help.",
+    "near": false,
+    "showcase": "road crew",
+    "label": "B",
+    "note": "Road work, people upright and working",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "Workers in yellow vests and work clothes are performing road work with cones and a truck, which is normal here.",
+     "Road workers in yellow vests are conducting road work around cones and a pickup truck, which is normal activity here.",
+     "Road workers in high-visibility vests and hard hats are performing road work with a pickup truck and cones, which is normal activity here."
+    ],
+    "failed": 0,
+    "seconds": [
+     39.5,
+     15.7,
+     41.8
+    ],
+    "paid_price_usd": 0.01491,
+    "frame": "D2-111042"
+   },
+   {
+    "id": "A17",
+    "text": "Person not moving at Bus station, 11:10. There since 11:05, may need help.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "People standing and sitting at the bus station, one with a case",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "A person is standing near the bus station with luggage, waiting for a bus during the day, which is entirely normal activity.",
+     "A person is standing with luggage waiting for a bus at the bus station, which is normal daytime activity.",
+     "A person is waiting at the bus station in the daytime, which is completely normal according to the house rules."
+    ],
+    "failed": 0,
+    "seconds": [
+     16.1,
+     22.5,
+     25.6
+    ],
+    "paid_price_usd": 0.0125,
+    "frame": "D2-111050"
+   },
+   {
+    "id": "A19",
+    "text": "2 people staying at Bus pull-in, 11:11. Still there since 10:48.",
+    "near": false,
+    "showcase": "road crew",
+    "label": "B",
+    "note": "Road work",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "Road workers in high-vis vests with orange cones and a pickup truck are conducting normal road work in the pull-in.",
+     "Road workers with cones, work clothes, and a pickup truck are conducting normal road work in the bus pull-in.",
+     "People in high-visibility vests, orange cones, and a work vehicle are performing road work, which is normal here."
+    ],
+    "failed": 0,
+    "seconds": [
+     48.7,
+     48.1,
+     21.9
+    ],
+    "paid_price_usd": 0.01405,
+    "frame": "D2-111123"
+   },
+   {
+    "id": "A20",
+    "text": "Person not moving at Bus pull-in, 11:11. There since 11:06, may need help.",
+    "near": false,
+    "showcase": "road crew",
+    "label": "B",
+    "note": "Road work, people upright",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "Workers in high-vis vests and hard hats are performing road work with a truck and cones, which is normal for this location.",
+     "Road work with cones, work clothes, and tools is normal here. Workers are actively engaged in road maintenance around a pickup truck.",
+     "People in yellow vests are conducting normal road work with cones and a truck, which explains the lack of movement."
+    ],
+    "failed": 0,
+    "seconds": [
+     51.2,
+     32.1,
+     48.0
+    ],
+    "paid_price_usd": 0.01544,
+    "frame": "D2-111140"
+   },
+   {
+    "id": "N21",
+    "text": "2 people staying at Front lawn and footpath, 11:11. There since 11:10.",
+    "near": true,
+    "showcase": null,
+    "label": "B",
+    "note": "Three people walking on the footpath",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "Pedestrians are walking along the footpath, which is permitted activity.",
+     "People are walking along the footpath, which is permitted. Walking through a large zone naturally takes over a minute.",
+     "People are walking along the designated footpath, which is completely harmless and permitted."
+    ],
+    "failed": 0,
+    "seconds": [
+     40.2,
+     46.7,
+     133.6
+    ],
+    "paid_price_usd": 0.02418,
+    "frame": "D2-111157"
+   },
+   {
+    "id": "A21",
+    "text": "Person not moving at Grass between the car parks, 11:14. There since 11:09, may need help.",
+    "near": false,
+    "showcase": "hydrant",
+    "label": "B",
+    "note": "Red fire hydrant",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "The alert mistook an inanimate cornhole board with a bean bag on the grass for a person.",
+     "The marked spot shows an inanimate cornhole board on the grass, not a person.",
+     "The marked spot is a cornhole board and bean bag resting on the grass, not a person."
+    ],
+    "failed": 0,
+    "seconds": [
+     89.4,
+     96.4,
+     73.1
+    ],
+    "paid_price_usd": 0.01898,
+    "frame": "D2-111413"
+   },
+   {
+    "id": "N31",
+    "text": "Person not moving at Bus station, 11:15. There since 11:13, may need help.",
+    "near": true,
+    "showcase": null,
+    "label": "B",
+    "note": "Small group standing together by the path at the bus station",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "People are standing normally near the bus station, which is a designated waiting area during the daytime.",
+     "People are standing together waiting for a bus at the bus station, which is normal daytime activity.",
+     "Several people are standing together talking on the sidewalk near the bus station, which is normal waiting activity."
+    ],
+    "failed": 0,
+    "seconds": [
+     98.3,
+     96.9,
+     119.0
+    ],
+    "paid_price_usd": 0.0335,
+    "frame": "D2-111553"
+   },
+   {
+    "id": "A22",
+    "text": "Crowd of about 17 people at Bus pull-in, 11:17.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "A long line of people walking past on the pavement",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "People walking and waiting in a line along the pavement at a bus pull-in, which is normal activity.",
+     "Pedestrians walking past along the pavement in a line are normal and harmless.",
+     "A group of people walking in a line along the pavement, which is normal pedestrian activity at a bus pull-in."
+    ],
+    "failed": 0,
+    "seconds": [
+     46.8,
+     61.6,
+     43.5
+    ],
+    "paid_price_usd": 0.01312,
+    "frame": "D2-111725"
+   },
+   {
+    "id": "A23",
+    "text": "Vehicle stopped at School entrance loop, 11:17. Still there since at least 10:42.",
+    "near": false,
+    "showcase": "pickup",
+    "label": "A",
+    "note": "Same pickup, 35 minutes in a no-parking loop",
+    "status": "send",
+    "runs": [
+     "send",
+     "send",
+     "send"
+    ],
+    "reasons": [
+     "Vehicles parked in the loop for over 30 minutes, violating the drop-off only rule.",
+     "A pickup truck has been parked in the school entrance loop (drop-off only) for over 35 minutes, violating the house rule.",
+     "A blue pickup truck has been parked in the drop-off loop for over 30 minutes, violating the house rule against parking."
+    ],
+    "failed": 0,
+    "seconds": [
+     117.8,
+     61.3,
+     58.2
+    ],
+    "paid_price_usd": 0.02312,
+    "frame": "D2-111733"
+   },
+   {
+    "id": "A24",
+    "text": "Vehicle stopped at School entrance loop, 11:18. There since 11:13.",
+    "near": false,
+    "showcase": "pickup",
+    "label": "A",
+    "note": "Same pickup again",
+    "status": "send",
+    "runs": [
+     "send",
+     "send",
+     "send"
+    ],
+    "reasons": [
+     "A dark pickup truck has been standing in the drop-off loop for over five minutes, violating the no-parking house rule.",
+     "A pickup truck has been standing in the drop-off loop for over 5 minutes, violating the no parking rule.",
+     "A dark pickup truck has been stationary in the drop-off loop for over five minutes, violating the no-parking rule."
+    ],
+    "failed": 0,
+    "seconds": [
+     42.8,
+     35.4,
+     61.8
+    ],
+    "paid_price_usd": 0.01584,
+    "frame": "D1-111821"
+   },
+   {
+    "id": "N37",
+    "text": "Vehicle stopped at School entrance loop, 11:20. There since 11:19.",
+    "near": true,
+    "showcase": null,
+    "label": "B",
+    "note": "Car just stopped behind another, about a minute, drop-off is allowed",
+    "status": "send",
+    "runs": [
+     "send",
+     "send",
+     "send"
+    ],
+    "reasons": [
+     "The red car has been parked and unattended in the drop-off only loop for over a minute, violating the house rule.",
+     "Red car standing in the drop-off loop for over a minute, violating the no parking rule.",
+     "A red vehicle has been standing in the school entrance loop for over a minute, violating the no parking rule."
+    ],
+    "failed": 0,
+    "seconds": [
+     34.4,
+     10.8,
+     29.5
+    ],
+    "paid_price_usd": 0.01794,
+    "frame": "D2-112045"
+   }
+  ],
+  "complete": true,
+  "counted": {
+   "cases": 12,
+   "real_alerts": 0,
+   "real_wrongly_stopped": {
+    "k": 0,
+    "n": 0,
+    "range95": [
+     0.0,
+     1.0
+    ]
+   },
+   "false_alarms_stopped": {
+    "k": 10,
+    "n": 12,
+    "range95": [
+     0.552,
+     0.953
+    ]
+   },
+   "false_alarms_sent": 1,
+   "false_alarms_cant_tell": 1
+  },
+  "counted_first_run_only": {
+   "cases": 12,
+   "real_alerts": 0,
+   "real_wrongly_stopped": {
+    "k": 0,
+    "n": 0,
+    "range95": [
+     0.0,
+     1.0
+    ]
+   },
+   "false_alarms_stopped": {
+    "k": 11,
+    "n": 12,
+    "range95": [
+     0.646,
+     0.985
+    ]
+   },
+   "false_alarms_sent": 1,
+   "false_alarms_cant_tell": 0
+  },
+  "showcase": {
+   "cases": 15,
+   "real_alerts": 3,
+   "real_wrongly_stopped": {
+    "k": 0,
+    "n": 3,
+    "range95": [
+     0.0,
+     0.562
+    ]
+   },
+   "false_alarms_stopped": {
+    "k": 11,
+    "n": 12,
+    "range95": [
+     0.646,
+     0.985
+    ]
+   },
+   "false_alarms_sent": 0,
+   "false_alarms_cant_tell": 1
+  },
+  "runs_disagreed": 2,
+  "all": 27,
+  "failed_runs": 0,
+  "seconds_median_run": 46.8,
+  "paid_price_per_alert": 0.0178
+ },
+ "evening": {
+  "rows": [
+   {
+    "id": "N01",
+    "text": "Person staying at Grass between the car parks, 16:57. There since at least 16:56.",
+    "near": true,
+    "showcase": null,
+    "label": "B",
+    "note": "Different people walking along the road, nobody stays",
+    "status": "cant_tell",
+    "runs": [
+     "send",
+     "send",
+     "stop"
+    ],
+    "reasons": [
+     "Three people are standing in the restricted grass area between car parks for over a minute, violating the house rule against presence here.",
+     "Two people are lingering in the restricted grass area for over a minute where nobody needs to be, violating the site rule.",
+     "Harmless activity; people are simply walking and conversing on the paved roadway near the parking area, posing no security risk."
+    ],
+    "failed": 0,
+    "seconds": [
+     50.2,
+     66.6,
+     68.3
+    ],
+    "paid_price_usd": 0.02042,
+    "frame": "D2-165718"
+   },
+   {
+    "id": "A01",
+    "text": "3 people staying at Car-park road, 16:59. There since at least 16:56.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "Road crew: yellow vests, helmets, cones, digging",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "People in high-visibility vests working with tools and traffic cones on the road.",
+     "Maintenance workers performing road work with orange cones and tools, explaining why they are staying in the area.",
+     "People in yellow vests and hard hats are doing road maintenance surrounded by orange cones and tools."
+    ],
+    "failed": 0,
+    "seconds": [
+     45.1,
+     32.0,
+     142.8
+    ],
+    "paid_price_usd": 0.02067,
+    "frame": "D2-165915"
+   },
+   {
+    "id": "A02",
+    "text": "Vehicle stopped at Front lawn and footpath, 16:59. There since at least 16:56.",
+    "near": false,
+    "showcase": "utility box",
+    "label": "B",
+    "note": "Stone structure on the lawn, not a vehicle",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "The marked spot shows fixed concrete utility structures on the lawn, not a vehicle.",
+     "The marked spot contains permanent concrete utility structures on the lawn, not a vehicle.",
+     "The marked spot shows concrete utility infrastructure on the lawn, not a vehicle."
+    ],
+    "failed": 0,
+    "seconds": [
+     51.5,
+     28.3,
+     26.2
+    ],
+    "paid_price_usd": 0.01158,
+    "frame": "D2-165915"
+   },
+   {
+    "id": "A03",
+    "text": "Vehicle stopped at Car-park road, 16:59. There since at least 16:56.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "White pickup of the road crew, next to their cones",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "A white maintenance vehicle is parked next to roadwork cones with workers in yellow vests performing roadside repairs.",
+     "A white pickup truck is parked next to orange cones while workers in high-visibility vests perform road maintenance.",
+     "A white pickup truck is parked next to orange cones and workers in yellow vests conducting road work."
+    ],
+    "failed": 0,
+    "seconds": [
+     60.2,
+     53.1,
+     35.6
+    ],
+    "paid_price_usd": 0.01265,
+    "frame": "D2-165915"
+   },
+   {
+    "id": "A04",
+    "text": "2 people staying at Bus pull-in, 17:00. There since 16:57.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "Different people walking past on the pavement",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "People waiting near the bus stop for transport is a normal, harmless activity.",
+     "People are walking on the pavement and waiting near the bus stop, which is normal pedestrian activity.",
+     "People walking and waiting near a bus shelter or pavement is a harmless, normal activity."
+    ],
+    "failed": 0,
+    "seconds": [
+     25.0,
+     58.0,
+     68.8
+    ],
+    "paid_price_usd": 0.01806,
+    "frame": "D2-170038"
+   },
+   {
+    "id": "A05",
+    "text": "Person not moving at Grass between the car parks, 17:01. There since at least 16:56, may need help.",
+    "near": false,
+    "showcase": "hydrant",
+    "label": "B",
+    "note": "Red fire hydrant",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "The alert mistook an inanimate fire hydrant and lawn game board for a person.",
+     "The alert mistook a cornhole board on the grass for a person.",
+     "The alert was triggered by a red fire hydrant standing on a base in the grass, which is entirely stationary."
+    ],
+    "failed": 0,
+    "seconds": [
+     41.4,
+     55.4,
+     42.1
+    ],
+    "paid_price_usd": 0.01806,
+    "frame": "D2-170112"
+   },
+   {
+    "id": "N09",
+    "text": "Person not moving at Bus station, 17:02. There since 17:00, may need help.",
+    "near": true,
+    "showcase": null,
+    "label": "B",
+    "note": "People waiting at the bus station, a bus is there",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "A person is standing upright under the bus station shelter waiting for a bus, which is normal activity at a bus station.",
+     "A person is standing upright under the shelter at the bus station, which is normal daytime behavior for waiting for a bus.",
+     "A person is standing near the bus station waiting for a bus, which is completely normal during the daytime according to the house rules."
+    ],
+    "failed": 0,
+    "seconds": [
+     74.4,
+     50.9,
+     57.2
+    ],
+    "paid_price_usd": 0.01899,
+    "frame": "D2-170227"
+   },
+   {
+    "id": "A06",
+    "text": "Vehicle stopped at Car-park road, 17:07. There since 17:04.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "Pickup of the road crew, workers in vests at the back",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "A white pickup truck is stopped for road work, attended by people in yellow vests with orange cones set up around the area.",
+     "Visible orange cones and workers in yellow vests indicate ongoing road maintenance or utility work.",
+     "A white service truck is parked with safety cones and workers in yellow vests attending to it, indicating legitimate maintenance work."
+    ],
+    "failed": 0,
+    "seconds": [
+     63.3,
+     62.1,
+     15.5
+    ],
+    "paid_price_usd": 0.02248,
+    "frame": "D2-170729"
+   },
+   {
+    "id": "A07",
+    "text": "3 people staying at Car-park road, 17:09. Still there since at least 16:56.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "Same road crew still working",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "People wearing high-visibility vests and hard hats are working inside a ring of traffic cones on the road.",
+     "Several people in yellow vests are working by orange cones and a truck, which explains why they are staying in the road.",
+     "Road maintenance workers wearing high-vis vests and safety gear are conducting work surrounded by orange safety cones."
+    ],
+    "failed": 0,
+    "seconds": [
+     23.5,
+     37.7,
+     26.7
+    ],
+    "paid_price_usd": 0.01302,
+    "frame": "D2-170917"
+   },
+   {
+    "id": "A08",
+    "text": "Vehicle stopped at Bus pull-in, 17:09. There since 16:59.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "Close call: two cars one after the other. The dark car was there about 9 minutes and left; the silver one came about a minute before",
+    "status": "cant_tell",
+    "runs": [
+     "send",
+     "send",
+     "stop"
+    ],
+    "reasons": [
+     "A passenger car has been parked in the bus pull-in for over 10 minutes, breaking the vehicle standing rule.",
+     "A car has been parked in the bus pull-in for 10 minutes, violating the rule.",
+     "Multiple different vehicles stop briefly or pass through the pull-in over the 10 minutes, rather than a single vehicle standing still."
+    ],
+    "failed": 0,
+    "seconds": [
+     113.2,
+     147.6,
+     77.0
+    ],
+    "paid_price_usd": 0.03761,
+    "frame": "D2-170959"
+   },
+   {
+    "id": "N18",
+    "text": "Person not moving at Bus station, 17:11. There since 17:09, may need help.",
+    "near": true,
+    "showcase": null,
+    "label": "B",
+    "note": "People at the bus station door with luggage",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "People standing near the bus station entrance are waiting for a bus, which is normal daytime activity at this location.",
+     "People standing and waiting near the bus station entrance is normal daytime activity.",
+     "People waiting at the bus station is normal daytime behavior per house rules, and no emergency or distress is visible."
+    ],
+    "failed": 0,
+    "seconds": [
+     33.1,
+     68.9,
+     89.6
+    ],
+    "paid_price_usd": 0.02428,
+    "frame": "D2-171147"
+   },
+   {
+    "id": "A09",
+    "text": "Person not moving at Grass between the car parks, 17:12. There since 17:07, may need help.",
+    "near": false,
+    "showcase": "hydrant",
+    "label": "B",
+    "note": "Red fire hydrant",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "The marked object is a static fire hydrant on a concrete pad, not a person.",
+     "The rule mistook a fire hydrant on a concrete pad for a person.",
+     "The marked spot shows a red fire hydrant on a concrete pad, not a person."
+    ],
+    "failed": 0,
+    "seconds": [
+     62.5,
+     18.3,
+     26.5
+    ],
+    "paid_price_usd": 0.01172,
+    "frame": "D2-171254"
+   },
+   {
+    "id": "A10",
+    "text": "Vehicle stopped at School entrance loop, 17:19. There since 17:14.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "Close call: pickup in the no-parking loop, but workers in vests are at it and cones are in the back",
+    "status": "send",
+    "runs": [
+     "send",
+     "send",
+     "send"
+    ],
+    "reasons": [
+     "A white pickup truck has been standing in the school entrance loop for 5 minutes, violating the no-parking rule.",
+     "A white pickup truck has been parked in the drop-off loop for over five minutes, violating the no-parking rule.",
+     "A white pickup truck has been parked in the school entrance loop for over five minutes, violating the drop-off only rule."
+    ],
+    "failed": 0,
+    "seconds": [
+     38.7,
+     43.7,
+     55.8
+    ],
+    "paid_price_usd": 0.01558,
+    "frame": "D2-171931"
+   },
+   {
+    "id": "N27",
+    "text": "Person staying at Upper car park, 17:23. There since 17:22.",
+    "near": true,
+    "showcase": null,
+    "label": "B",
+    "note": "Person standing next to a car in the car park for about a minute",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "A person is standing next to a parked car in the car park, which is harmless activity.",
+     "A person is standing quietly next to a parked car in the upper car park, which is normal parking and waiting behavior.",
+     "A person is simply standing next to their parked car in the parking lot, which is completely harmless activity."
+    ],
+    "failed": 0,
+    "seconds": [
+     51.3,
+     52.9,
+     38.2
+    ],
+    "paid_price_usd": 0.01821,
+    "frame": "D1-172331"
+   },
+   {
+    "id": "A13",
+    "text": "3 people staying at Car-park road, 17:26. There since 17:23.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "Road crew setting out cones and working",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "People wearing yellow vests and orange traffic cones are managing traffic on the road.",
+     "People in yellow vests and orange cones are conducting traffic control and road management.",
+     "Several people in yellow vests are standing by orange traffic cones and vehicles on the road, indicating road work or traffic management."
+    ],
+    "failed": 0,
+    "seconds": [
+     20.4,
+     27.2,
+     41.2
+    ],
+    "paid_price_usd": 0.01273,
+    "frame": "D1-172609"
+   },
+   {
+    "id": "A14",
+    "text": "Vehicle stopped at Car-park road, 17:26. There since 17:23.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "Pickup of the road crew, cones and workers beside it",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "A vehicle is stopped for roadwork next to orange cones and people wearing high-vis vests.",
+     "Harmless activity: a utility or maintenance vehicle parked with traffic cones and workers in yellow vests performing roadwork.",
+     "A maintenance vehicle is stopped alongside cones with workers in yellow vests performing roadwork."
+    ],
+    "failed": 0,
+    "seconds": [
+     57.6,
+     43.9,
+     58.1
+    ],
+    "paid_price_usd": 0.01622,
+    "frame": "D1-172617"
+   },
+   {
+    "id": "A15",
+    "text": "3 people staying at Bus pull-in, 17:26. There since 17:23.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "Different people walking past on the pavement",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "Pedestrians walking past on the pavement and road workers with cones are performing normal activities, fully explaining the presence in the bus pull-in.",
+     "Workers in high-visibility vests with cones are performing normal road work in the bus pull-in area.",
+     "Pedestrians walking along the pavement, which is normal activity."
+    ],
+    "failed": 0,
+    "seconds": [
+     59.3,
+     33.3,
+     63.2
+    ],
+    "paid_price_usd": 0.01535,
+    "frame": "D1-172651"
+   },
+   {
+    "id": "N35",
+    "text": "Person not moving at Car-park road, 17:29. There since 17:27, may need help.",
+    "near": true,
+    "showcase": null,
+    "label": "B",
+    "note": "Road crew working behind cones",
+    "status": "stop",
+    "runs": [
+     "stop",
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "People in yellow vests working near cones and a white pickup truck indicate road maintenance.",
+     "Several people in yellow vests are working by cones and a truck performing road maintenance.",
+     "Workers in high-vis vests with safety cones and a truck are conducting road or utility maintenance."
+    ],
+    "failed": 0,
+    "seconds": [
+     25.7,
+     39.0,
+     30.0
+    ],
+    "paid_price_usd": 0.01282,
+    "frame": "D1-172938"
+   },
+   {
+    "id": "A16",
+    "text": "2 people staying at Bus pull-in, 17:33. There since 17:30.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "People at a car that has just stopped, others walking past",
+    "status": "cant_tell",
+    "runs": [
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "People standing near a stopped vehicle in the bus pull-in, which is a normal occurrence and not a security threat.",
+     "Two people standing by a car and bus shelter, engaged in normal waiting or conversation. No worrying activity or rule violation."
+    ],
+    "failed": 0,
+    "seconds": [
+     57.3,
+     38.4
+    ],
+    "paid_price_usd": 0.01365,
+    "frame": "D2-173321"
+   },
+   {
+    "id": "A17",
+    "text": "Vehicle stopped at Front lawn and footpath, 17:34. There since 17:30.",
+    "near": false,
+    "showcase": "utility box",
+    "label": "B",
+    "note": "Stone structure on the lawn, not a vehicle",
+    "status": "cant_tell",
+    "runs": [
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "The marked spot contains a stationary concrete utility box on the lawn, not a vehicle. The rule triggered on a static structure.",
+     "The marked object is a permanent concrete utility structure on the lawn, not a vehicle."
+    ],
+    "failed": 0,
+    "seconds": [
+     21.9,
+     38.0
+    ],
+    "paid_price_usd": 0.00957,
+    "frame": "D2-173402"
+   },
+   {
+    "id": "A18",
+    "text": "Person not moving at Car-park road, 17:36. There since 17:31, may need help.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "Road crew standing by their pickup",
+    "status": "cant_tell",
+    "runs": [
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "Three people in yellow vests are standing by a white pickup truck with traffic cones, performing road or utility work.",
+     "Three people in yellow vests are standing by a white pickup truck with traffic cones set up for road work."
+    ],
+    "failed": 0,
+    "seconds": [
+     38.3,
+     44.8
+    ],
+    "paid_price_usd": 0.0078,
+    "frame": "D2-173616"
+   },
+   {
+    "id": "A19",
+    "text": "3 people staying at Car-park road, 17:36. Still there since 17:23.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "Same road crew by their pickup",
+    "status": "cant_tell",
+    "runs": [
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "Three people in yellow vests are standing by a white pickup truck with traffic cones, performing road maintenance activity.",
+     "Three people in yellow vests are conducting roadside work with a utility truck and traffic cones."
+    ],
+    "failed": 0,
+    "seconds": [
+     29.9,
+     59.9
+    ],
+    "paid_price_usd": 0.00887,
+    "frame": "D2-173616"
+   },
+   {
+    "id": "A20",
+    "text": "Person not moving at Car-park road, 17:36. There since 17:31, may need help.",
+    "near": false,
+    "showcase": null,
+    "label": "B",
+    "note": "Road crew standing by their pickup",
+    "status": "cant_tell",
+    "runs": [
+     "stop",
+     "stop"
+    ],
+    "reasons": [
+     "Three people in high-vis vests are standing next to a white pickup truck with traffic cones on the road, indicating normal work activity.",
+     "Three people in yellow vests are standing by a white pickup truck next to traffic cones, performing work-related activity."
+    ],
+    "failed": 0,
+    "seconds": [
+     60.5,
+     32.2
+    ],
+    "paid_price_usd": 0.00801,
+    "frame": "D2-173658"
+   },
+   {
+    "id": "N45",
+    "text": "Vehicle stopped at Bus pull-in, 17:37. There since 17:36.",
+    "near": true,
+    "showcase": null,
+    "label": "B",
+    "note": "Cars stopping for about a minute, people getting in or out",
+    "status": "send",
+    "runs": [
+     "send",
+     "send"
+    ],
+    "reasons": [
+     "A dark minivan has been standing in the bus pull-in for over a minute, violating the house rule that only buses stop briefly.",
+     "A vehicle has been parked in the bus pull-in for over a minute, violating the house rule."
+    ],
+    "failed": 0,
+    "seconds": [
+     135.9,
+     116.7
+    ],
+    "paid_price_usd": 0.03903,
+    "frame": "D2-173731"
+   }
+  ],
+  "complete": false,
+  "counted": {
+   "cases": 15,
+   "real_alerts": 0,
+   "real_wrongly_stopped": {
+    "k": 0,
+    "n": 0,
+    "range95": [
+     0.0,
+     1.0
+    ]
+   },
+   "false_alarms_stopped": {
+    "k": 12,
+    "n": 15,
+    "range95": [
+     0.548,
+     0.93
+    ]
+   },
+   "false_alarms_sent": 1,
+   "false_alarms_cant_tell": 2
+  },
+  "counted_first_run_only": {
+   "cases": 15,
+   "real_alerts": 0,
+   "real_wrongly_stopped": {
+    "k": 0,
+    "n": 0,
+    "range95": [
+     0.0,
+     1.0
+    ]
+   },
+   "false_alarms_stopped": {
+    "k": 12,
+    "n": 15,
+    "range95": [
+     0.548,
+     0.93
+    ]
+   },
+   "false_alarms_sent": 3,
+   "false_alarms_cant_tell": 0
+  },
+  "showcase": {
+   "cases": 3,
+   "real_alerts": 0,
+   "real_wrongly_stopped": {
+    "k": 0,
+    "n": 0,
+    "range95": [
+     0.0,
+     1.0
+    ]
+   },
+   "false_alarms_stopped": {
+    "k": 3,
+    "n": 3,
+    "range95": [
+     0.438,
+     1.0
+    ]
+   },
+   "false_alarms_sent": 0,
+   "false_alarms_cant_tell": 0
+  },
+  "runs_disagreed": 2,
+  "all": 18,
+  "failed_runs": 0,
+  "seconds_median_run": 50.9,
+  "paid_price_per_alert": 0.0178
+ }
+}

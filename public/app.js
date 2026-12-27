@@ -258,7 +258,7 @@ const LOOKED = { search_pictures: 'Searched the pictures', count_things: 'Counte
 const plain = q => q.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim();
 const savedFor = q => (saved.answers[mode] || []).find(a => plain(a.question) === plain(q));
 function drawAsk() {
-  $('suggest').replaceChildren(...(saved.answers[mode] || []).map(a => el('button', { onclick: () => putAnswer(a.question, { ...a, source: 'saved' }) }, a.question)));
+  $('suggest').replaceChildren(...(saved.questions?.[mode] || []).map(q => el('button', { onclick: () => { const a = savedFor(q); a ? putAnswer(q, { ...a, source: 'saved' }) : question(q); } }, q)));
   $('thread').textContent = ''; talk = [];
 }
 function putAnswer(q, a, slot) {

@@ -89,3 +89,14 @@ Format: time (IST) · what we wanted · what happened · what was wrong · what 
 - **Website version 1 online:** https://second-look-guard.vercel.app. Database, log, code, labels and key files all give 404 from outside.
 - **AI frozen (tag `ai-frozen`)** before any evening picture was opened. Then: the evening second looks were started, with their answers sealed in a file, and Claude proposed 24 labels from the pictures (`eval/proposed_evening.json`) without seeing any AI answer.
 - **Important for the measurement:** all 24 proposals are "no need". If the user agrees, the evening measures how many false alarms are stopped, but it cannot show whether a real alert would be wrongly stopped. Only the morning pickup tests that. Say it openly.
+
+## 27 December, Phase 5: ask, try it, summary
+
+- **Evening labels approved by the user** ("all labels are correct"): 24 times "no need", proposed by Claude from the pictures before anybody saw an AI answer. Locked before the results were opened.
+- **16:39 · Free limit reached for 3.5 Flash-Lite**, with 66 of 72 evening runs done. The last 6 runs (A16, A17, A18, A19, A20, N45) follow after the reset on Monday, about 13:30. Nothing may be changed in between.
+- **Evening, partial (15 of 20 counted cases complete):** 12 false alarms stopped, 1 sent (A10, the crew's pickup in the no-parking loop), 2 can't tell (N01, A08). No real alert among the cases, so "wrongly stopped" cannot be measured. A08 and A10 were marked as close calls before the results were opened. The labels stay as they are.
+- **Ask** (`guard/ask.py`): the model looks things up, plain code checks the answer: "seen" needs real picture ids, "not seen" needs a place that was watched the whole time, numbers must come from the index. Tested with a fake AI. **Not yet tested with the real AI**, because today's free calls are used up; 3.6 Flash was too busy (503/504) and 4 Hydrogen took about a minute for one step.
+- **Try it** (`guard/tryit.py`): typed frames go through the same rules engine. Word lists read them; the AI is asked only when the word lists understand nothing. The server stores nothing.
+- **Bug found after the freeze, outside the frozen files:** in the whole-day run the stone structure on the lawn was "still there since 11:05" at 16:56, although nobody flew for five and a half hours. The runner now closes everything when no picture came for 5 minutes. Morning alerts are identical, the evening cases were made in a separate run and are not affected.
+- **Bug in my own tooling:** a waiting command matched its own name and never ended.
+- **Live:** version with Ask and Try it is online. Without a key on Vercel, Ask answers with matching pictures; typed frames work without AI.
