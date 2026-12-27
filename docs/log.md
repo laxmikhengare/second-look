@@ -68,3 +68,10 @@ Format: time (IST) · what we wanted · what happened · what was wrong · what 
 - **Known weakness:** one thing can raise several alerts. The hydrant gave four in 40 minutes, because each new flight starts the spot again and two rules see it.
 - **Measurement honesty:** only 6 of the 21 morning alerts are not showcase scenes, so near alerts (same rules, lower limits) fill the morning up to 12 counted cases. The evening gets 20.
 - **Labelling page** (`python -m eval.label`): shows the same pictures the AI would get, and no AI verdict.
+
+## 27 December, Phase 3 (running)
+
+- **Morning labels: proposed by Claude, approved by the user** ("all OK"); alert 1 was labelled by the user first. Say it this way in the report. All 12 counted morning cases are "no need", so the morning cannot show whether real alerts get stopped.
+- **15:47 · Gap found by a test:** two "stop" answers were enough if the third run was missing. Now all three are needed.
+- **15:58 · Free limit reached:** 500 requests per model per day. 3.1 Flash-Lite is used up until about 13:30 on Monday. 436 of 841 usable pictures (every second one, morning and evening) have an AI description; the rest keep the template sentence.
+- **16:00 · Frozen rules run once on the evening.** 18 alerts to judge plus 6 near alerts; 20 count. Nobody has looked at them, no AI verdict exists. The user labels these without seeing a proposal.
