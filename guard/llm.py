@@ -55,7 +55,10 @@ def log(**row):
             f.write(json.dumps(row) + "\n")
 
 
-def call(contents, config, purpose, ref="", model=None, tries=3):
+TRIES = int(os.environ.get("GUARD_TRIES", "2" if os.environ.get("VERCEL") else "7"))   # offline work can wait for a busy service, a visitor cannot
+
+
+def call(contents, config, purpose, ref="", model=None, tries=TRIES):
     """one model call -> (response, info). Raises AIOff when the model cannot be used."""
     model = model or MODEL
     for n in range(tries):
@@ -69,7 +72,7 @@ def call(contents, config, purpose, ref="", model=None, tries=3):
                 raise AIOff("daily free limit reached") from e
             if e.code not in (429, 500, 503, 504) or n == tries - 1:
                 raise AIOff(f"model error {e.code}") from e
-            time.sleep(20 if e.code == 429 else 3 * (n + 1))
+            time.sleep(20 if e.code == 429 else min(2 * 2 ** n, 20))
             continue
         except Exception as e:                                       # timeouts and broken connections come from the http library
             log(at=time.strftime("%Y-%m-%dT%H:%M:%S"), purpose=purpose, ref=ref, model=model, seconds=round(time.time() - t, 2), error=type(e).__name__)

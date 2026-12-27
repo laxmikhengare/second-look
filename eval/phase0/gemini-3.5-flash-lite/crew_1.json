@@ -1,0 +1,49 @@
+{
+ "action_note": "",
+ "action": "no_action",
+ "verdict": "stop",
+ "settle": "",
+ "evidence_frame_ids": [
+  "D2-111042"
+ ],
+ "what_i_see": "Several people in high-visibility work vests and work clothes are standing near cones and a white truck in the bus pull-in.",
+ "reason": "People in work clothes with cones and a truck are conducting normal road work in the pull-in.",
+ "reason_type": "harmless_activity",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "zoom",
+   "input": {
+    "y2": 700,
+    "y1": 350,
+    "why": "Check the workers and cones in the bus pull-in.",
+    "x1": 250,
+    "frame_id": "D2-111042",
+    "x2": 650
+   },
+   "result": "Cut-out:",
+   "error": false
+  },
+  {
+   "n": 2,
+   "tool": "zoom",
+   "input": {
+    "frame_id": "D2-111042",
+    "y1": 450,
+    "x2": 500,
+    "y2": 650,
+    "why": "Zoom in on the workers and truck in the bus pull-in.",
+    "x1": 250
+   },
+   "result": "Cut-out:",
+   "error": false
+  }
+ ],
+ "rejected": [],
+ "seconds": 81.6,
+ "paid_price_usd": 0.00639,
+ "calls": 3,
+ "scene": "crew",
+ "run": 1,
+ "pass": true
+}

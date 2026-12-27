@@ -1,0 +1,14 @@
+.venv
+.env*
+.git
+models
+samples
+work
+eval
+tests
+docs
+pipeline/*
+!pipeline/ground.py
+simulated
+requirements-dev.txt
+**/__pycache__

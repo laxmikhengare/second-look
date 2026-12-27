@@ -1,0 +1,39 @@
+{
+ "action": "no_action",
+ "settle": "",
+ "verdict": "stop",
+ "action_note": "Road workers are performing normal road work.",
+ "what_i_see": "Several people in work clothes and high-visibility vests working near a pickup truck and orange cones in the bus pull-in.",
+ "reason_type": "harmless_activity",
+ "evidence_frame_ids": [
+  "D2-111042",
+  "D2-105842",
+  "D1-110211",
+  "D1-110514",
+  "D1-110703",
+  "D1-110852",
+  "D1-111040"
+ ],
+ "reason": "Road work with cones and work clothes is normal here, as seen in the pictures showing workers and a pickup truck.",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "same_spot",
+   "input": {
+    "minutes_back": 12,
+    "y": 282,
+    "why": "Check how long the road workers have been working here.",
+    "x": 584
+   },
+   "result": "6 of 133 earlier pictures that show this place, oldest first: D2-105842, D1-110211, D1-110514, D1-110703, D1-110852, D1-111040",
+   "error": false
+  }
+ ],
+ "rejected": [],
+ "seconds": 45.7,
+ "paid_price_usd": 0.00383,
+ "calls": 2,
+ "scene": "crew",
+ "run": 2,
+ "pass": true
+}

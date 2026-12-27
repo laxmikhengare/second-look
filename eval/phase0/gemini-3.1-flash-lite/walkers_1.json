@@ -1,0 +1,35 @@
+{
+ "reason_type": "harmless_activity",
+ "action_note": "No action required, people are walking through the area.",
+ "verdict": "stop",
+ "action": "no_action",
+ "reason": "The people in the bus pull-in are walking along the pavement, consistent with normal pedestrian traffic, and not loitering in the area for a long duration.",
+ "settle": "",
+ "what_i_see": "Three people are walking along the pavement at the bus pull-in, appearing to pass through the area.",
+ "evidence_frame_ids": [
+  "D2-105125",
+  "D2-104813",
+  "D2-104903"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "tool": "same_spot",
+   "input": {
+    "x": 522,
+    "minutes_back": 4,
+    "y": 298,
+    "why": "Checking if the people have been standing there since 10:48 as the alert stated."
+   },
+   "result": "6 of 58 earlier pictures that show this place, oldest first: D1-104727, D2-104813, D2-104903, D1-104949, D1-105039, D1-105122",
+   "error": false
+  }
+ ],
+ "rejected": [],
+ "seconds": 17.4,
+ "paid_price_usd": 0.00252,
+ "calls": 2,
+ "scene": "walkers",
+ "run": 1,
+ "pass": true
+}

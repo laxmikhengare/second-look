@@ -1,0 +1,37 @@
+{
+ "verdict": "stop",
+ "action": "no_action",
+ "reason_type": "harmless_activity",
+ "reason": "The object identified as a person is clearly a red fire hydrant sitting on a concrete pad.",
+ "what_i_see": "A red fire hydrant on a concrete base.",
+ "action_note": "No action needed, the object is a fire hydrant.",
+ "settle": "",
+ "evidence_frame_ids": [
+  "D2-105125"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "tool": "zoom",
+   "input": {
+    "x1": 1200,
+    "why": "Checking the identity of the object in the grass.",
+    "y1": 250,
+    "x2": 1230,
+    "frame_id": "D2-105125",
+    "y2": 280
+   },
+   "result": "Cut-out:",
+   "error": false
+  }
+ ],
+ "rejected": [
+  "it did not look closer before stopping"
+ ],
+ "seconds": 23.0,
+ "paid_price_usd": 0.00364,
+ "calls": 3,
+ "scene": "hydrant",
+ "run": 1,
+ "pass": true
+}

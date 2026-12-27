@@ -1,0 +1,35 @@
+{
+ "evidence_frame_ids": [
+  "D2-105125"
+ ],
+ "reason_type": "not_what_the_rule_thought",
+ "verdict": "stop",
+ "reason": "The marked object is a fire hydrant on a concrete pad, not a person.",
+ "settle": "",
+ "what_i_see": "A red fire hydrant standing on a small concrete pad on the grass.",
+ "action": "no_action",
+ "action_note": "None needed.",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "zoom",
+   "input": {
+    "frame_id": "D2-105125",
+    "x2": 1240,
+    "y2": 290,
+    "x1": 1190,
+    "y1": 230,
+    "why": "Check if the red object is a person or a fire hydrant."
+   },
+   "result": "Cut-out:",
+   "error": false
+  }
+ ],
+ "rejected": [],
+ "seconds": 28.7,
+ "paid_price_usd": 0.00396,
+ "calls": 2,
+ "scene": "hydrant",
+ "run": 1,
+ "pass": true
+}

@@ -1,0 +1,75 @@
+{
+ "verdict": "cant_tell",
+ "reason_type": "not_clear",
+ "reason": "The picture is extremely blurry and cannot be placed on the map, making it impossible to confirm what is shown.",
+ "settle": "A clearer image or map context would settle it.",
+ "evidence_frame_ids": [
+  "D1-105719"
+ ],
+ "action_note": "Cannot identify the blurry object in the grass.",
+ "action": "keep_watching",
+ "what_i_see": "A blurry white and green patch of vegetation or debris in close-up grass.",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "zoom",
+   "input": {
+    "y1": 400,
+    "frame_id": "D1-105719",
+    "x2": 868,
+    "x1": 700,
+    "y2": 480,
+    "why": "Check the marked spot closer to see what it is."
+   },
+   "result": "Cut-out:",
+   "error": false
+  },
+  {
+   "n": 2,
+   "tool": "same_spot",
+   "input": {
+    "y": 441,
+    "minutes_back": 1,
+    "why": "Check earlier frames at this location.",
+    "x": 784
+   },
+   "result": "This picture could not be placed on the map, so other times cannot be compared.",
+   "error": true
+  },
+  {
+   "n": 3,
+   "tool": "was_visible",
+   "input": {
+    "to_time": "10:57:19",
+    "why": "Check visibility range.",
+    "zone": "unknown",
+    "from_time": "10:50:00"
+   },
+   "result": "Unknown place. Use one of: School entrance loop, Entrance drive, Bus pull-in, Car-park road, Lower car park, Upper car park, Bus station, Front lawn and footpath, Grass between the car parks",
+   "error": true
+  },
+  {
+   "n": 4,
+   "tool": "zoom",
+   "input": {
+    "y1": 410,
+    "x2": 820,
+    "frame_id": "D1-105719",
+    "x1": 750,
+    "why": "Look closer at the center of the frame.",
+    "y2": 470
+   },
+   "result": "Cut-out:",
+   "error": false
+  }
+ ],
+ "rejected": [
+  "the picture could not be placed on the map"
+ ],
+ "seconds": 67.7,
+ "paid_price_usd": 0.01376,
+ "calls": 6,
+ "scene": "grass",
+ "run": 2,
+ "pass": true
+}

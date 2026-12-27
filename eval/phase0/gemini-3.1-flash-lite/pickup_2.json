@@ -1,0 +1,38 @@
+{
+ "what_i_see": "A dark pickup truck is parked in the school entrance loop. It has been there for over 20 minutes and the driver is not present.",
+ "action": "call_site_manager",
+ "settle": "",
+ "action_note": "A dark pickup truck has been parked in the drop-off loop for over 20 minutes. Please investigate.",
+ "verdict": "send",
+ "reason": "The vehicle has been stationary in the drop-off loop since at least 10:42, which violates the no-parking rule. The area is clearly marked for drop-off only.",
+ "reason_type": "worrying",
+ "evidence_frame_ids": [
+  "D1-104218",
+  "D2-104740",
+  "D2-105052",
+  "D2-105355",
+  "D2-105744",
+  "D1-110351"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "tool": "same_spot",
+   "input": {
+    "x": 840,
+    "y": 617,
+    "minutes_back": 25,
+    "why": "Check if the vehicle has been there the whole time and if anyone has been in or around it."
+   },
+   "result": "6 of 230 earlier pictures that show this place, oldest first: D1-104218, D2-104740, D2-105052, D2-105355, D2-105744, D1-110351",
+   "error": false
+  }
+ ],
+ "rejected": [],
+ "seconds": 10.3,
+ "paid_price_usd": 0.00323,
+ "calls": 2,
+ "scene": "pickup",
+ "run": 2,
+ "pass": true
+}

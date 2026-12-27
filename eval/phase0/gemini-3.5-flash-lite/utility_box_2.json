@@ -1,0 +1,35 @@
+{
+ "what_i_see": "Stationary utility boxes and concrete structures on the lawn.",
+ "action": "no_action",
+ "settle": "",
+ "action_note": "",
+ "reason": "The marked spot shows permanent utility structures on the lawn, not a vehicle.",
+ "evidence_frame_ids": [
+  "D2-110845"
+ ],
+ "reason_type": "not_what_the_rule_thought",
+ "verdict": "stop",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "zoom",
+   "input": {
+    "y1": 200,
+    "x1": 530,
+    "frame_id": "D2-110845",
+    "why": "Inspect the objects on the lawn marked as a vehicle",
+    "x2": 600,
+    "y2": 270
+   },
+   "result": "Cut-out:",
+   "error": false
+  }
+ ],
+ "rejected": [],
+ "seconds": 19.3,
+ "paid_price_usd": 0.00398,
+ "calls": 2,
+ "scene": "utility_box",
+ "run": 2,
+ "pass": true
+}

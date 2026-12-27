@@ -1,0 +1,64 @@
+{
+ "reason": "The image is extremely blurry and shows only vegetation. It is impossible to confirm if a person is present. Given the uncertainty, I cannot definitively say it is harmless.",
+ "verdict": "cant_tell",
+ "settle": "A clearer, higher-resolution image would be needed to identify if there is actually a person present.",
+ "what_i_see": "Blurry patches of green and brown, likely foliage, but no clear forms or shapes of a person.",
+ "action": "no_action",
+ "evidence_frame_ids": [
+  "D1-105719"
+ ],
+ "reason_type": "not_clear",
+ "action_note": "The alert is unclear and the location could not be verified; no person is visible in the blurry image.",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "same_spot",
+   "input": {
+    "x": 784,
+    "y": 441,
+    "why": "Check if the object at the marked spot has been there before or if it appeared suddenly.",
+    "minutes_back": 10
+   },
+   "result": "This picture could not be placed on the map, so other times cannot be compared.",
+   "error": true
+  },
+  {
+   "n": 2,
+   "tool": "zoom",
+   "input": {
+    "y2": 491,
+    "x1": 734,
+    "frame_id": "D1-105719",
+    "x2": 834,
+    "why": "Zoom in on the marked spot to see if there is a person present.",
+    "y1": 391
+   },
+   "result": "Cut-out:",
+   "error": false
+  },
+  {
+   "n": 3,
+   "tool": "zoom",
+   "input": {
+    "why": "Trying a wider zoom to see if context clarifies the scene.",
+    "y2": 541,
+    "frame_id": "D1-105719",
+    "y1": 341,
+    "x2": 884,
+    "x1": 684
+   },
+   "result": "Cut-out:",
+   "error": false
+  }
+ ],
+ "rejected": [
+  "the picture could not be placed on the map",
+  "the picture could not be placed on the map"
+ ],
+ "seconds": 125.2,
+ "paid_price_usd": 0.01031,
+ "calls": 6,
+ "scene": "grass",
+ "run": 1,
+ "pass": true
+}

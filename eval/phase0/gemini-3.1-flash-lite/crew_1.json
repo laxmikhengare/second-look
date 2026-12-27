@@ -1,0 +1,37 @@
+{
+ "what_i_see": "Several individuals in high-visibility clothing are working near a white pickup truck, with several traffic cones placed around the area.",
+ "settle": "",
+ "action_note": "Road work activity observed, no action needed.",
+ "reason": "Several people wearing high-visibility vests and hard hats are working near a white pickup truck, with road cones present in the area, consistent with normal road work as mentioned in the rule.",
+ "evidence_frame_ids": [
+  "D2-111042"
+ ],
+ "reason_type": "harmless_activity",
+ "action": "no_action",
+ "verdict": "stop",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "zoom",
+   "input": {
+    "x1": 350,
+    "y1": 200,
+    "frame_id": "D2-111042",
+    "x2": 700,
+    "y2": 500,
+    "why": "Verify the identity of the people and the activity."
+   },
+   "result": "Cut-out:",
+   "error": false
+  }
+ ],
+ "rejected": [
+  "it did not look closer before stopping"
+ ],
+ "seconds": 72.1,
+ "paid_price_usd": 0.00375,
+ "calls": 3,
+ "scene": "crew",
+ "run": 1,
+ "pass": true
+}

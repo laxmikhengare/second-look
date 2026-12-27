@@ -1,0 +1,35 @@
+{
+ "settle": "",
+ "action_note": "The alert is a false positive; the marked spot contains only fixed utility equipment, not a vehicle.",
+ "evidence_frame_ids": [
+  "D2-110845"
+ ],
+ "reason": "The marked spot does not contain a vehicle, but rather fixed utility boxes and a small structure, which are permanently placed on the lawn.",
+ "reason_type": "not_what_the_rule_thought",
+ "what_i_see": "I see fixed utility equipment on the lawn, not a vehicle.",
+ "verdict": "stop",
+ "action": "no_action",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "zoom",
+   "input": {
+    "y2": 400,
+    "x1": 350,
+    "x2": 600,
+    "y1": 150,
+    "frame_id": "D2-110845",
+    "why": "Check if there is actually a vehicle on the marked spot. The cut-out shows utility boxes/equipment, not a vehicle."
+   },
+   "result": "Cut-out:",
+   "error": false
+  }
+ ],
+ "rejected": [],
+ "seconds": 55.1,
+ "paid_price_usd": 0.00251,
+ "calls": 2,
+ "scene": "utility_box",
+ "run": 1,
+ "pass": true
+}

@@ -1,0 +1,37 @@
+{
+ "reason": "The people visible are wearing high-visibility vests and are working with traffic cones and a pickup truck, which is identified in the rules as normal activity for this area.",
+ "action_note": "Workers are performing road work with cones and a vehicle, which is a normal, harmless activity.",
+ "what_i_see": "Several people in high-visibility vests are working near traffic cones and a white pickup truck.",
+ "evidence_frame_ids": [
+  "D2-111042"
+ ],
+ "reason_type": "harmless_activity",
+ "settle": "",
+ "verdict": "stop",
+ "action": "no_action",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "zoom",
+   "input": {
+    "y2": 500,
+    "y1": 200,
+    "why": "Confirming the presence and activity of the people.",
+    "x2": 700,
+    "frame_id": "D2-111042",
+    "x1": 350
+   },
+   "result": "Cut-out:",
+   "error": false
+  }
+ ],
+ "rejected": [
+  "it did not look closer before stopping"
+ ],
+ "seconds": 12.3,
+ "paid_price_usd": 0.00375,
+ "calls": 3,
+ "scene": "crew",
+ "run": 2,
+ "pass": true
+}

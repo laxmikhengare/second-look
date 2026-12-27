@@ -1,0 +1,64 @@
+{
+ "verdict": "cant_tell",
+ "action_note": "Cannot place picture on map to verify.",
+ "what_i_see": "Close-up of grass and a blurry white object.",
+ "reason": "The picture cannot be placed on the map, making it impossible to verify the location.",
+ "action": "keep_watching",
+ "evidence_frame_ids": [
+  "D1-105719"
+ ],
+ "settle": "An overview picture with proper map positioning.",
+ "reason_type": "not_clear",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "zoom",
+   "input": {
+    "frame_id": "D1-105719",
+    "x2": 820,
+    "x1": 750,
+    "y2": 480,
+    "why": "Check the blurry white object in the grass to see what it actually is.",
+    "y1": 400
+   },
+   "result": "Cut-out:",
+   "error": false
+  },
+  {
+   "n": 2,
+   "tool": "same_spot",
+   "input": {
+    "x": 784,
+    "minutes_back": 5,
+    "why": "Check if this spot appears in earlier frames.",
+    "y": 441
+   },
+   "result": "This picture could not be placed on the map, so other times cannot be compared.",
+   "error": true
+  },
+  {
+   "n": 3,
+   "tool": "zoom",
+   "input": {
+    "x1": 700,
+    "frame_id": "D1-105719",
+    "why": "Inspect the grass area closer.",
+    "x2": 860,
+    "y2": 500,
+    "y1": 380
+   },
+   "result": "Cut-out:",
+   "error": false
+  }
+ ],
+ "rejected": [
+  "the picture could not be placed on the map",
+  "the picture could not be placed on the map"
+ ],
+ "seconds": 158.3,
+ "paid_price_usd": 0.01315,
+ "calls": 6,
+ "scene": "grass",
+ "run": 1,
+ "pass": true
+}

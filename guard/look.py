@@ -1,6 +1,6 @@
 """The second look: an AI agent that checks one alert by choosing what to look at, then gives a verdict.
 Plain code sets the limits (check_verdict); the model cannot talk its way around them."""
-import io, time
+import io, os, time
 
 import numpy as np
 from google.genai import types
@@ -10,7 +10,7 @@ from guard import llm
 from pipeline.ground import to_picture, to_site
 
 OW, OH, S = 1568, 882, 3840 / 1568            # overview size, and overview pixel -> 4K pixel
-ROUNDS, PICTURES, SECONDS = 6, 8, 90
+ROUNDS, PICTURES, SECONDS = 6, 8, 60 if os.environ.get("VERCEL") else 300      # offline, waiting for a busy free service is fine
 
 SYSTEM = """You are the second look for a security drone that watches one property. A simple rule has just raised an alert. Look closely and decide whether a person needs to hear about it.
 

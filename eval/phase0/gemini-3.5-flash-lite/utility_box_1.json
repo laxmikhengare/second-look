@@ -1,0 +1,35 @@
+{
+ "action": "no_action",
+ "reason": "The marked spot contains permanent utility boxes on the lawn, not a vehicle.",
+ "settle": "",
+ "action_note": "No action needed, it is a utility box.",
+ "evidence_frame_ids": [
+  "D2-110845",
+  "D2-105850",
+  "D1-110129"
+ ],
+ "what_i_see": "Permanent utility boxes are on the lawn, not a vehicle.",
+ "reason_type": "not_what_the_rule_thought",
+ "verdict": "stop",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "same_spot",
+   "input": {
+    "minutes_back": 10,
+    "why": "Check if this is a permanent structure misidentified as a vehicle.",
+    "y": 235,
+    "x": 561
+   },
+   "result": "6 of 104 earlier pictures that show this place, oldest first: D2-105850, D1-110129, D1-110416, D1-110556, D1-110719, D1-110844",
+   "error": false
+  }
+ ],
+ "rejected": [],
+ "seconds": 58.6,
+ "paid_price_usd": 0.0044,
+ "calls": 2,
+ "scene": "utility_box",
+ "run": 1,
+ "pass": true
+}

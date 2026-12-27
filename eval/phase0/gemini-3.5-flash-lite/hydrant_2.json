@@ -1,0 +1,48 @@
+{
+ "what_i_see": "A red fire hydrant standing on a concrete pad on the grass.",
+ "reason_type": "not_what_the_rule_thought",
+ "action": "no_action",
+ "reason": "The alert was triggered by a fire hydrant on a concrete pad mistaken for a person.",
+ "evidence_frame_ids": [
+  "D2-105125",
+  "D2-104642"
+ ],
+ "action_note": "None",
+ "settle": "",
+ "verdict": "stop",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "zoom",
+   "input": {
+    "why": "Examine the object on the grass to see if it is a person or an object like a hydrant or cone.",
+    "frame_id": "D2-105125",
+    "y2": 290,
+    "x1": 1180,
+    "y1": 230,
+    "x2": 1250
+   },
+   "result": "Cut-out:",
+   "error": false
+  },
+  {
+   "n": 2,
+   "tool": "same_spot",
+   "input": {
+    "x": 1212,
+    "why": "Check if the red object is a stationary fire hydrant present over time.",
+    "minutes_back": 10,
+    "y": 260
+   },
+   "result": "6 of 47 earlier pictures that show this place, oldest first: D2-104642, D2-104748, D2-104838, D1-104932, D2-105018, D2-105117",
+   "error": false
+  }
+ ],
+ "rejected": [],
+ "seconds": 17.7,
+ "paid_price_usd": 0.00578,
+ "calls": 3,
+ "scene": "hydrant",
+ "run": 2,
+ "pass": true
+}

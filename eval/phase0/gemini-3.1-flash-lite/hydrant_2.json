@@ -1,0 +1,37 @@
+{
+ "settle": "",
+ "reason": "The object identified as a person is a red fire hydrant on a concrete pad, confirmed by closer inspection.",
+ "action_note": "The object is a fire hydrant. No person needs to be notified.",
+ "evidence_frame_ids": [
+  "D2-105125"
+ ],
+ "verdict": "stop",
+ "action": "no_action",
+ "reason_type": "harmless_activity",
+ "what_i_see": "A red fire hydrant is on the grass. No person is present.",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "zoom",
+   "input": {
+    "y1": 220,
+    "x2": 1280,
+    "why": "Confirm the object is a fire hydrant and not a person.",
+    "frame_id": "D2-105125",
+    "x1": 1150,
+    "y2": 300
+   },
+   "result": "Cut-out:",
+   "error": false
+  }
+ ],
+ "rejected": [
+  "it did not look closer before stopping"
+ ],
+ "seconds": 118.8,
+ "paid_price_usd": 0.00406,
+ "calls": 3,
+ "scene": "hydrant",
+ "run": 2,
+ "pass": true
+}

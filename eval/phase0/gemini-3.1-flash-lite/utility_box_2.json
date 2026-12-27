@@ -1,0 +1,35 @@
+{
+ "evidence_frame_ids": [
+  "D2-110845"
+ ],
+ "reason": "The alert is a false positive; the objects on the lawn are fixed utility infrastructure (like vents or equipment enclosures), not vehicles.",
+ "what_i_see": "Fixed utility equipment on the lawn, not vehicles.",
+ "verdict": "stop",
+ "reason_type": "not_what_the_rule_thought",
+ "action": "no_action",
+ "action_note": "None needed.",
+ "settle": "",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "zoom",
+   "input": {
+    "y2": 400,
+    "y1": 150,
+    "x2": 600,
+    "why": "Look at the object in the middle of the lawn to see if it's a vehicle or infrastructure.",
+    "x1": 300,
+    "frame_id": "D2-110845"
+   },
+   "result": "Cut-out:",
+   "error": false
+  }
+ ],
+ "rejected": [],
+ "seconds": 51.2,
+ "paid_price_usd": 0.00247,
+ "calls": 2,
+ "scene": "utility_box",
+ "run": 2,
+ "pass": true
+}

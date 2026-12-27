@@ -1,0 +1,39 @@
+{
+ "action": "ask_guard_to_check",
+ "what_i_see": "A dark pickup truck has been parked in the school entrance loop for over 20 minutes.",
+ "action_note": "Check the dark pickup truck parked in the entrance loop.",
+ "verdict": "send",
+ "reason_type": "worrying",
+ "reason": "Dark pickup truck parked in the drop-off loop since at least 10:41, violating the no parking rule.",
+ "settle": "",
+ "evidence_frame_ids": [
+  "D1-110359",
+  "D2-105907",
+  "D2-110005",
+  "D1-110047",
+  "D1-110154",
+  "D1-110252",
+  "D1-110351"
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "tool": "same_spot",
+   "input": {
+    "why": "Check how long the dark truck has been standing in the loop.",
+    "minutes_back": 5,
+    "y": 617,
+    "x": 840
+   },
+   "result": "6 of 37 earlier pictures that show this place, oldest first: D2-105907, D2-110005, D1-110047, D1-110154, D1-110252, D1-110351",
+   "error": false
+  }
+ ],
+ "rejected": [],
+ "seconds": 47.3,
+ "paid_price_usd": 0.00523,
+ "calls": 2,
+ "scene": "pickup",
+ "run": 2,
+ "pass": true
+}

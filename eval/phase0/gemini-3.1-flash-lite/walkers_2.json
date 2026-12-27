@@ -1,0 +1,37 @@
+{
+ "verdict": "stop",
+ "action_note": "The individuals observed are simply pedestrians walking through the bus pull-in area.",
+ "reason": "The pictures show pedestrians walking through the bus pull-in area at different times, confirming they are just passing through and not loitering.",
+ "action": "no_action",
+ "evidence_frame_ids": [
+  "D2-104813",
+  "D2-104903",
+  "D1-104949",
+  "D1-105039",
+  "D1-105122"
+ ],
+ "reason_type": "harmless_activity",
+ "settle": "",
+ "what_i_see": "Multiple individuals are walking along the pavement by the bus pull-in at different times, clearly passing through the area.",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "same_spot",
+   "input": {
+    "why": "Check if the people in the pull-in have been stationary or if they just arrived/walked past.",
+    "x": 522,
+    "y": 298,
+    "minutes_back": 4
+   },
+   "result": "6 of 58 earlier pictures that show this place, oldest first: D1-104727, D2-104813, D2-104903, D1-104949, D1-105039, D1-105122",
+   "error": false
+  }
+ ],
+ "rejected": [],
+ "seconds": 43.1,
+ "paid_price_usd": 0.00311,
+ "calls": 2,
+ "scene": "walkers",
+ "run": 2,
+ "pass": true
+}

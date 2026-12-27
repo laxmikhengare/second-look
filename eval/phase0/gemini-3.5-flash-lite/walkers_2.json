@@ -1,0 +1,50 @@
+{
+ "evidence_frame_ids": [
+  "D2-105125",
+  "D1-104825",
+  "D2-104937",
+  "D1-105047"
+ ],
+ "action": "no_action",
+ "verdict": "stop",
+ "action_note": "People are just walking past.",
+ "what_i_see": "People walking along the pavement by the bus pull-in, entering and leaving the area.",
+ "reason_type": "harmless_activity",
+ "reason": "People are walking past on the pavement and leaving the area between frames, not staying for 3 minutes or more.",
+ "settle": "",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "zoom",
+   "input": {
+    "x1": 490,
+    "x2": 580,
+    "y1": 260,
+    "y2": 350,
+    "frame_id": "D2-105125",
+    "why": "Check the people standing by the bus pull-in."
+   },
+   "result": "Cut-out:",
+   "error": false
+  },
+  {
+   "n": 2,
+   "tool": "same_spot",
+   "input": {
+    "y": 298,
+    "minutes_back": 3,
+    "x": 522,
+    "why": "Check if people were standing here 3 minutes ago."
+   },
+   "result": "6 of 44 earlier pictures that show this place, oldest first: D1-104825, D2-104903, D2-104937, D1-105014, D1-105047, D1-105122",
+   "error": false
+  }
+ ],
+ "rejected": [],
+ "seconds": 57.2,
+ "paid_price_usd": 0.00741,
+ "calls": 3,
+ "scene": "walkers",
+ "run": 2,
+ "pass": true
+}

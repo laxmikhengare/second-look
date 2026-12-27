@@ -1,0 +1,61 @@
+{
+ "reason": "People are walking past along the pavement, which is normal pedestrian activity, not lingering for three minutes or more.",
+ "reason_type": "harmless_activity",
+ "settle": "",
+ "verdict": "stop",
+ "evidence_frame_ids": [
+  "D2-105125",
+  "D1-104825",
+  "D2-104903",
+  "D1-105014"
+ ],
+ "action": "no_action",
+ "what_i_see": "People walking along the pavement next to the bus pull-in.",
+ "action_note": "Pedestrians walking past on the pavement.",
+ "steps": [
+  {
+   "n": 1,
+   "tool": "zoom",
+   "input": {
+    "y1": 280,
+    "frame_id": "D2-105125",
+    "x1": 500,
+    "why": "Examine the people standing in the bus pull-in zone",
+    "y2": 330,
+    "x2": 560
+   },
+   "result": "Cut-out:",
+   "error": false
+  },
+  {
+   "n": 2,
+   "tool": "zone_history",
+   "input": {
+    "minutes_back": 5,
+    "zone": "bus pull-in",
+    "why": "Check how long people have been in the bus pull-in zone"
+   },
+   "result": "The index is not built yet. Use same_spot instead.",
+   "error": false
+  },
+  {
+   "n": 3,
+   "tool": "same_spot",
+   "input": {
+    "y": 298,
+    "minutes_back": 3,
+    "why": "Check if people have been standing here for 3 minutes",
+    "x": 522
+   },
+   "result": "6 of 44 earlier pictures that show this place, oldest first: D1-104825, D2-104903, D2-104937, D1-105014, D1-105047, D1-105122",
+   "error": false
+  }
+ ],
+ "rejected": [],
+ "seconds": 70.6,
+ "paid_price_usd": 0.00928,
+ "calls": 4,
+ "scene": "walkers",
+ "run": 1,
+ "pass": true
+}
