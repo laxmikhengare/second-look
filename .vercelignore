@@ -9,7 +9,6 @@ tests
 docs
 pipeline/*
 !pipeline/ground.py
-simulated
 requirements-dev.txt
 **/__pycache__
 data/guard.db

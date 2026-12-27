@@ -4,7 +4,7 @@ import collections, datetime as dt, json, shutil, sys
 from pathlib import Path
 
 from guard import db, textframe
-from guard.rules import Rules
+from guard.rules import LOST_SECONDS, Rules
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -29,9 +29,12 @@ def pictures(c, day="all"):
 
 
 def run(site, pics):
-    r = Rules(site)
+    r, last = Rules(site), None
     for p in pics:
+        if last and (p["t"] - last).total_seconds() > LOST_SECONDS:
+            r._sweep(p["t"])                                      # nobody flew for a while: nothing may count as "still there" across that gap
         r.step(p)
+        last = p["t"]
     r.finish()
     return r
 

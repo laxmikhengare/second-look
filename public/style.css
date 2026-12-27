@@ -106,3 +106,20 @@ footer { border-top: 1px solid var(--line); padding: 14px 20px; color: var(--qui
 .timeline .tick { font-family: Plex, sans-serif; } .timeline [data-s=send] { fill: var(--send); } .timeline [data-s=urgent] { fill: var(--urgent); } .timeline [data-s=stop] { fill: var(--stop); } .timeline [data-s=cant_tell] { fill: var(--cant_tell); }
 .timeline .tick.big { font-size: 20px; }
 .vote { margin: 16px 0 6px; }
+.summary { font-size: 16px; margin: 4px 0; max-width: 100ch; }
+#ask, #try { padding: 18px 20px; } #ask { max-width: 1100px; }
+#ask h2, #try h2 { font-size: 20px; font-weight: 600; } #try h3 { font-size: 13px; color: var(--quiet); font-weight: 600; margin: 18px 0 4px; }
+#askform { display: flex; gap: 10px; align-items: end; margin: 16px 0 10px; } #askform label { flex: 1; display: grid; gap: 4px; font-size: 13px; color: var(--quiet); } #askform input { font-size: 16px; color: var(--text); }
+#suggest button { font-size: 14px; text-align: left; }
+.answer { border-top: 1px solid var(--line); padding: 16px 0; margin-top: 16px; } .answer h3 { font-size: 17px; font-weight: 600; margin: 0 0 6px !important; color: var(--text) !important; }
+.answer .do { margin: 10px 0; } .answer details { margin: 10px 0 4px; } .answer summary { cursor: pointer; color: var(--link); font-size: 14px; } .answer ol { margin: 6px 0 0 20px; }
+.a-seen { color: var(--link); } .a-not_seen { color: var(--text); } .a-cant_tell { color: var(--cant_tell); } .a-search { color: var(--quiet); }
+.small-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 12px 0 0; } .small-grid span:last-child { padding: 6px 8px; font-size: 13px; }
+button.small { font-size: 13px; min-height: 0; }
+.trygrid { display: grid; grid-template-columns: minmax(300px, 460px) minmax(0, 1fr); gap: 36px; margin-top: 8px; }
+#tryform { display: grid; gap: 12px; align-content: start; } #tryform label { display: grid; gap: 4px; font-size: 13px; color: var(--quiet); } #tryform input, #tryform select { font-size: 15px; color: var(--text); width: 100%; }
+#tryform .check { display: flex; margin: 0; } #tryform .check input { width: auto; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } #examples button { font-size: 14px; text-align: left; }
+#tryout .answer:first-child { border-top: 0; margin-top: 0; padding-top: 4px; }
+.edge-urgent { border-color: var(--urgent); } .edge-send { border-color: var(--send); }
+@media (max-width: 760px) { #ask, #try { padding: 14px; } .trygrid { grid-template-columns: minmax(0, 1fr); gap: 20px; } #askform { flex-wrap: wrap; } #askform label { flex: 1 1 100%; } nav a { padding: 0 6px; } button { min-height: 44px; } }

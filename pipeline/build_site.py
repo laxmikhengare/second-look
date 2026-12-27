@@ -61,20 +61,22 @@ def main(part):
                 continue
             if len(runs) < 3:
                 sys.exit(f"{a['id']} has only {len(runs)} runs. Finish run_looks first.")
+            hit = c.execute("SELECT id FROM alerts WHERE mode='real' AND rule=? AND frame_id=? AND zone=? AND abs(x-?) < 1", (a["rule"], a["frame_id"], a["zone"], a["x"])).fetchall()
+            if len(hit) != 1:
+                sys.exit(f"{half} {a['id']} fits {len(hit)} alerts of the index. Run run_rules all and cases again.")
             r, v = told(a, runs, status)
+            alert_id = hit[0]["id"]                             # the evening cases were numbered in their own run
             v["steps"] = []
             for s in r["steps"]:
                 img = None
                 if s["picture"]:
-                    img = f"crops/{a['id']}/{s['picture'][:-4]}.avif"
+                    img = f"crops/{alert_id}/{s['picture'][:-4]}.avif"
                     jobs.append((run_looks.folder(half, a) / s["picture"], PUB / img, None))
                 v["steps"].append({"tool": s["tool"], "input": s["input"], "result": s["result"], "error": s["error"], "img": img})
-                c.execute("INSERT INTO steps VALUES (?,?,?,?,?,?,?)", (a["id"], runs.index(r) + 1, s["n"], s["tool"], json.dumps(s["input"]), s["result"], img))
-            looks[a["id"]] = {"status": status, **v}
-            n = c.execute("UPDATE alerts SET status=?, what_i_see=?, reason=?, settle=?, action=?, action_note=?, seconds=?, cost_usd=0, runs=? WHERE id=? AND frame_id=?",
-                          (status, v["what_i_see"], v["reason"], v["settle"], v["action"], v["action_note"], v["seconds"], json.dumps(v["runs"]), a["id"], a["frame_id"])).rowcount
-            if n != 1:
-                sys.exit(f"{a['id']} in the cases does not fit the index. Run run_rules and cases again.")
+                c.execute("INSERT INTO steps VALUES (?,?,?,?,?,?,?)", (alert_id, runs.index(r) + 1, s["n"], s["tool"], json.dumps(s["input"]), s["result"], img))
+            looks[alert_id] = {"status": status, **v}
+            c.execute("UPDATE alerts SET text=?, status=?, what_i_see=?, reason=?, settle=?, action=?, action_note=?, seconds=?, cost_usd=0, runs=? WHERE id=?",
+                          (a["text"], status, v["what_i_see"], v["reason"], v["settle"], v["action"], v["action_note"], v["seconds"], json.dumps(v["runs"]), alert_id))
     left = c.execute("SELECT count(*) FROM alerts WHERE status = 'checking'").fetchone()[0]
     if left:
         sys.exit(f"{left} alerts have no verdict yet.")

@@ -92,3 +92,16 @@ def test_not_watched_is_raised_by_the_clock():
 def test_crowd_needs_two_pictures():
     many = [person(i * 30, 0) for i in range(12)]
     assert stays(run([pic(0, many)]), "crowd") == [] and stays(run([pic(0, many), pic(8, many)]), "crowd") == [8]
+
+
+def test_nothing_is_still_there_after_hours_without_a_drone():
+    import datetime as dt
+    from pipeline import run_rules
+    site = {"zones": {"lawn": {"name": "lawn", "vehicle_min": 3, "people_min": 3}}}
+    t0 = dt.datetime(2018, 3, 7, 11, 0)
+    pic = lambda i, t: {"frame_id": f"D1-{i}", "t": t, "drone": "D1", "mode": "real", "usable": True, "telemetry": None, "telemetry_age": 0, "described": False, "urgent": "none", "watch": {"lawn": {"people": True, "vehicles": True}},
+                        "things": [{"kind": "truck", "count": 1, "zone": "lawn", "site_x": 100, "site_y": 100, "x": 1, "y": 1, "colour": None, "detail": None, "doing": None}]}
+    pics = [pic(i, t0 + dt.timedelta(seconds=8 * i)) for i in range(40)]
+    pics += [pic(100 + i, t0 + dt.timedelta(hours=6, seconds=8 * i)) for i in range(40)]
+    texts = [a["text"] for a in run_rules.run(site, pics).alerts if a["rule"] == "vehicle_stays"]
+    assert texts == ["Vehicle stopped at lawn, 11:03. There since at least 11:00.", "Vehicle stopped at lawn, 17:03. There since 17:00."]
