@@ -27,7 +27,12 @@ function svg(tag, attrs = {}, text) {
 const secs = t => t.split(':').reduce((a, v) => a * 60 + +v, 0);
 const hm = t => t.slice(0, 5);
 const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-const get = async (url, body) => { const r = await fetch(url, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'This could not be loaded.'); return r.json(); };
+const load = (url, body, ms) => fetch(url, { signal: AbortSignal.timeout(ms), ...(body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }) });
+const get = async (url, body) => {                     // a request that hangs is stopped and sent once more; a question to the AI may take long and is sent once
+  const slow = url === 'api/ask';
+  let r; try { r = await load(url, body, slow ? 100000 : 6000); } catch (e) { if (slow) throw new TypeError('no answer'); r = await load(url, body, 20000).catch(() => { throw new TypeError('no answer'); }); }
+  if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || 'This could not be loaded.'); return r.json();
+};
 
 /* ---------- a person's own decision, kept in this browser only ---------- */
 const store = { all() { try { return JSON.parse(localStorage.getItem('second-look') || '{}') || {}; } catch { return {}; } },

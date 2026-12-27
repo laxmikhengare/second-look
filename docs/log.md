@@ -116,3 +116,9 @@ Format: time (IST) · what we wanted · what happened · what was wrong · what 
 - **Saved answer for 14:00:** copied word for word from the real answer the live site gave at 21:17 (Gemini 3.5 Flash-Lite), not written by hand.
 - **Report finished** with the user's own answers in four places. **Decision by the user: record and submit tonight**, with the 5 unfinished evening cases stated openly. The numbers stay as they are.
 - **Clearer page (asked for by the user):** one line says what the product does, four numbers show what happened to the alerts, three example buttons, a legend under the picture, and each alert reads "the rule said, the AI says, what to do". No data or AI result changed.
+
+## Night of 27 to 28 December: check before the video
+
+- **All pages clicked through on the live site** by a script in a real browser: 46 alerts, search, ask, typed frames, proof, replay, phone width. Everything worked, except that a request hung a few times and the page then waited for ever. 151 later requests did not repeat it, so the cause is not proven; it looks like short network drops on this laptop. **Change:** the page now stops a hanging request after 6 seconds and sends it once more.
+- **"What objects were in the video?"** gave only matching pictures when the free AI limit was used up. Now code counts the answer from the index and says that the AI is resting. The same for "What did you stop today, and why?".
+- **Saved answer for "Who was working in the bus pull-in?":** copied word for word from a real live answer (28 December, shortly after midnight). The suggested question about the grass was taken off the page until it has a real answer.

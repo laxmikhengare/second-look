@@ -186,7 +186,22 @@ STOP = set("a an the was were is are be been do did does what which who whom who
 
 
 def fallback(question, c, mode):
-    """no AI: the pictures that match the words of the question"""
+    """no AI: two common questions are answered by counting, for the rest the pictures that match the words of the question"""
+    q = question.lower()
+    if re.search(r"\bwhat\b.*\b(objects?|things)\b", q):
+        found = {k: v for k in KINDS[mode] if (v := db.count(c, mode, k))["pictures"]}
+        if found:
+            total = c.execute("SELECT count(*) FROM frames WHERE mode = ?", (mode,)).fetchone()[0]
+            word = {"person": "people", "car": "cars", "truck": "trucks or pickups", "bus": "buses", "object": "other objects", "animal": "animals"}
+            return {"status": "search", "text": f"The AI is resting, so this is counted from the index. Of {total} {'pictures, the detector found' if mode == 'real' else 'typed frames, there are'} " + ", ".join(f"{word.get(k, k)} in {v['pictures']}" for k, v in found.items())
+                    + (". It makes mistakes: a fire hydrant was taken for a person." if mode == "real" else "."), "frames": list(dict.fromkeys(v["most_at_once_in"] for v in found.values())), "steps": []}
+    if re.search(r"\bwhat\b.*\bstop(ped)?\b", q):
+        rows = c.execute("SELECT status, reason, frame_id, zone FROM alerts WHERE mode = ? AND category != 'drone' AND severity != 'info' ORDER BY raised_at", (mode,)).fetchall()
+        stopped = [r for r in rows if r["status"] == "stop" and r["reason"]]
+        if stopped:
+            some = list({r["zone"]: r for r in reversed(stopped)}.values())[:3]          # one reason from each of three places
+            return {"status": "search", "text": f"The AI is resting, so this is read from the saved alerts. {sum(r['status'] == 'stop' for r in rows)} of {len(rows)} alerts were stopped. For example: " + " ".join(r["reason"] for r in some),
+                    "frames": [r["frame_id"] for r in some], "steps": []}
     words = " ".join(w for w in re.findall(r"\w+", question.lower()) if w not in STOP and not w.isdigit())
     n, rows = db.search(c, mode, words) if words else (0, [])
     return {"status": "search", "text": (f"The AI is resting. {n} pictures match your words; here are the first {len(rows)}." if n else "The AI is resting, and no picture matches your words. Try the suggested questions or the Search page."),

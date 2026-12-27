@@ -8,7 +8,7 @@ from guard import ask, db, llm
 ROOT = Path(__file__).resolve().parent.parent
 QUESTIONS = {
     "real": ["What objects were in the video?", "How long was the pickup at the school entrance in the morning?", "Was anyone at the entrance at 14:00?", "What did you stop today, and why?",
-             "Did someone stand on the grass between the car parks all morning?", "Who was working in the bus pull-in?"],
+             "Who was working in the bus pull-in?"],
     "simulated": ["What needs a person tonight?", "How often did the blue Ford F150 come?", "Was there any smoke or fire?", "Was anyone at the garage at 03:00?"]}
 
 if __name__ == "__main__":

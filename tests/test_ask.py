@@ -192,3 +192,15 @@ def test_a_slow_model_does_not_keep_the_visitor_waiting(monkeypatch):
     monkeypatch.setattr(ask.time, "time", lambda: now[0]); monkeypatch.setattr(llm, "call", slow)
     r = put("Who wore yellow vests?")[1]
     assert r["source"] == "search" and now[0] - 1000 <= ask.SECONDS, calls
+
+
+def test_common_questions_without_ai(monkeypatch):
+    fake(monkeypatch, llm.AIOff("daily free limit reached"))
+    s, r = put("What objects were in the video?")
+    c = db.connect(ROOT / "data/site.db")
+    assert s == 200 and r["source"] == "search" and f"people in {db.count(c, 'real', 'person')['pictures']}," in r["text"] and "AI is resting" in r["text"] and r["frames"]
+    s, r = put("What did you stop today, and why?")
+    n = c.execute("SELECT count(*) FROM alerts WHERE mode = 'real' AND status = 'stop' AND category != 'drone' AND severity != 'info'").fetchone()[0]
+    assert f"{n} of " in r["text"] and len(r["frames"]) == 3
+    assert "typed frames" in put("What objects were in the video?", "simulated")[1]["text"]
+    assert "match your words" in put("Who wore yellow vests?")[1]["text"]
