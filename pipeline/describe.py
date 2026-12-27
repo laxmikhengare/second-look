@@ -97,7 +97,7 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     names = {k: v["name"] for k, v in json.loads((ROOT / "site.json").read_text())["zones"].items()}
     c = db.connect()
-    F = [dict(r) for r in c.execute("SELECT * FROM frames WHERE usable = 1 ORDER BY t")]
+    F = [dict(r) for r in c.execute("SELECT * FROM frames WHERE usable = 1 AND mode = 'real' ORDER BY t")]
     F = [f for f in F if f["id"] in a.ids] if a.ids else [f for f in F if a.day == "all" or (f["t"][11:13] < "12") == (a.day == "morning")][::a.every]
     F = [f for f in F if not (OUT / f"{f['id']}.json").exists()]
     t0, good, bad = time.time(), 0, 0
