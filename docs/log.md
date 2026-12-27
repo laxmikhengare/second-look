@@ -107,3 +107,6 @@ Format: time (IST) · what we wanted · what happened · what was wrong · what 
 - **Decision:** the missing checks run with the same model and the same frozen instructions once the limit resets. Another model would be free tonight, but then the test would mix two models.
 - Saved answers and live Ask may use other Gemini models. They are not part of the test.
 - **Found in the browser check:** the replay clock text was overwritten when the timeline was redrawn, and the page was 20 px too wide on a tablet. Both fixed.
+- **Free AI limits, evening:** three keys from the user all share one Google project, so they share one daily limit. 3.5 Flash and 3.6 Flash stopped after a few calls too. 4 Hydrogen works but takes one to two and a half minutes per call; it writes the summary and the saved answers.
+- **Lost time:** the Mac went to sleep on battery from about 18:35 to 19:05 and froze the running jobs.
+- **Report draft** (`docs/report/`): facts and numbers prepared by Claude Code, test numbers read from `eval/results.json`. Four places are left for the user's own words. **Video notes** in `docs/video-notes.md`.

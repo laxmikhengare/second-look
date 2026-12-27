@@ -13,7 +13,7 @@ QUESTIONS = {
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--model"); p.add_argument("--fresh", action="store_true"); p.add_argument("--questions-only", action="store_true")
+    p.add_argument("--model"); p.add_argument("--fresh", action="store_true"); p.add_argument("--questions-only", action="store_true"); p.add_argument("--wait", type=int, default=80)
     p = p.parse_args()
     models = (p.model,) if p.model else ask.MODELS
     out, c = ROOT / "public/data/answers.json", db.connect(ROOT / "data/site.db")
@@ -26,13 +26,13 @@ if __name__ == "__main__":
         raise SystemExit
     for m, qs in QUESTIONS.items():
         if a["summary"].get(m, {}).get("by") in (None, "template"):
-            a["summary"][m] = ask.summary(c, m, zones[m], models)
+            a["summary"][m] = ask.summary(c, m, zones[m], models, p.wait)
         print(m, a["summary"][m])
         have = {x["question"] for x in a["answers"].get(m, [])}
         for q in qs:
             if q not in have:
                 try:
-                    r = ask.ask(q, c, m, zones[m], models=models, tries=4, wait=80)
+                    r = ask.ask(q, c, m, zones[m], models=models, tries=2, wait=p.wait)
                 except llm.AIOff as e:
                     print("no answer yet:", q, "|", e)
                     continue
