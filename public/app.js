@@ -7,6 +7,8 @@ const DO = { ask_guard_to_check: 'Ask the guard to check.', call_site_manager: '
 const TOOL = { zoom: 'Zoomed in', same_spot: 'Looked at the same spot earlier', was_visible: 'Asked if the place was being watched', zone_history: 'Counted people and vehicles over time' };
 const KIND = { person: 'Person', car: 'Car', truck: 'Truck or pickup', bus: 'Bus', object: 'Object', fire: 'Fire', smoke: 'Smoke', animal: 'Animal' };
 
+const STARTS = [['A07', 'A person who is not a person'], ['A13', 'A truck where buses stop'], ['A02', 'A pickup nobody can explain']];
+const HINT = { send: 'Go and check these', cant_tell: 'Look at the pictures and decide', stop: 'Harmless. Open one to see why', note: 'About the drones, or for information', checking: 'The AI is looking' };
 const TABS = ['today', 'search', 'ask', 'try', 'proof'];
 let clock = null, timer = null, results, mode = 'real', saved = { summary: {}, answers: {} }, talk = [], typed = [], day, night, frames = new Map(), here, chosen, boxes = {}, limit = 24, last = null, ticket = 0;
 
@@ -38,15 +40,21 @@ const look = a => waiting(a) ? 'checking' : a.group === 'note' ? 'note' : a.seve
 const data = () => mode === 'real' ? day : night;
 
 /* ---------- list and headline ---------- */
+function goto(id) { location.hash = `today/${id}`; setTimeout(() => $('stage').scrollIntoView({ block: innerWidth <= 760 ? 'start' : 'nearest' }), 60); }
 function drawTop() {
   const all = data().alerts, j = all.filter(a => a.group === 'judged'), n = s => j.filter(a => a.status === s).length, notes = all.length - j.length, open_ = j.filter(a => a.unfinished).length;
   const h = $('headline'), sum = saved.summary[mode]; h.textContent = '';
   $('summary').hidden = !sum || sum.by === 'template';
-  if (sum) $('summary').replaceChildren(sum.text, ' ', el('span', { class: 'quiet small' }, '(written by AI from the alerts)'));
+  if (sum) $('summary').replaceChildren(el('span', { class: 'quiet' }, 'The day in one sentence, by AI: '), sum.text);
+  const jump = s => { const a = data().alerts.find(a => a.group === 'judged' && status(a) === s); if (a) goto(a.id); };
+  const card = (s, name, text) => el('button', { class: 'card', onclick: () => jump(s) }, el('b', { class: s }, `${MARK[s]} ${n(s)}`), el('span', {}, el('strong', {}, name), el('small', {}, text)));
+  $('tally').hidden = $('start').hidden = mode !== 'real';
+  $('tally').replaceChildren(el('div', { class: 'card' }, el('b', {}, String(j.length)), el('span', {}, el('strong', {}, 'Alerts from the rules'), el('small', {}, 'The AI checked each one again'))),
+    card('send', 'Need a person', 'Go and check'), card('cant_tell', "Can't tell", open_ ? `A person decides. ${open_} are unfinished` : 'A person decides'), card('stop', 'Stopped', 'Harmless, with the reason'));
+  $('start').replaceChildren(el('span', { class: 'quiet' }, 'Start with an example:'), ...STARTS.filter(([i]) => all.some(a => a.id === i)).map(([i, t]) => el('button', { onclick: () => goto(i) }, t)));
   if (mode === 'real') {
-    h.append(`The rules raised ${j.length} alerts${day.released === 'morning' ? ' this morning' : ' on this day'}. After a second look, `, el('b', { class: 'stop' }, `${n('stop')} were stopped with a reason`), ', ',
-      el('b', { class: 'send' }, `${count(n('send'), 'needs', 'need')} a person`), ' and ', el('b', { class: 'cant_tell' }, `${n('cant_tell')} can't be told`), open_ ? ` (${open_} of them only because a check is still missing).` : '.');
-    $('subline').textContent = `Two drones, one picture about every 8 seconds, 10:41 to 11:22${day.released === 'morning' ? '' : ' and 16:56 to 17:38'}. Plus ${count(notes, 'note', 'notes')} about the drones themselves.${day.released === 'morning' ? ' The evening flights are added after the accuracy test.' : ''}`;
+    h.append('Two drones watch a property. Simple rules raise alerts. An AI looks at each alert again, so a guard only walks over when it matters.');
+    $('subline').textContent = `One picture about every 8 seconds, 10:41 to 11:22${day.released === 'morning' ? '' : ' and 16:56 to 17:38'}. Plus ${count(notes, 'note', 'notes')} about the drones themselves.${day.released === 'morning' ? ' The evening flights are added after the accuracy test.' : ''}`;
   } else {
     h.append(`${j.length} alerts, and `, el('b', { class: 'send' }, 'all of them went straight to a person'), '.');
     $('subline').textContent = `Everything on this day is simulated: typed sentences instead of pictures. With no picture to check, nothing may be stopped. Plus ${count(notes, 'note', 'notes')}.`;
@@ -58,7 +66,7 @@ function drawList() {
   for (const [g, name] of groups) {
     const rows = all.filter(a => g === 'note' ? a.group === 'note' : a.group !== 'note' && (waiting(a) ? 'checking' : status(a)) === g).filter(past);
     if ((mode === 'simulated' || g === 'checking') && !rows.length) continue;
-    box.append(el('h2', {}, name, el('span', {}, String(rows.length))));
+    box.append(el('h2', {}, el('span', {}, el('span', { class: g }, `${MARK[g]} ${name}`), el('small', {}, HINT[g])), el('span', {}, String(rows.length))));
     if (!rows.length) box.append(el('p', { class: 'none' }, 'None.'));
     for (const a of rows) {
       const s = look(a), title = a.text.split('. ')[0].replace(/, \d\d:\d\d\.?$/, '');
@@ -76,9 +84,11 @@ function links(ids) {                                  // picture ids become but
 }
 function drawDetail() {
   const d = $('detail'), a = chosen, s = look(a); d.textContent = ''; d.scrollTop = 0;
-  d.append(el('p', { class: `verdict ${s}` }, `${MARK[s]} ${WORD[s]}`), el('h2', {}, a.text));
+  const real = a.group === 'judged' && mode === 'real';
+  d.append(el('h3', { class: 'first' }, real ? '1. The rule said' : a.group === 'judged' ? 'The rule said' : 'Note'), el('h2', {}, a.text));
   const z = day.zones[a.zone];
   if (mode === 'real' && z && a.group === 'judged') d.append(el('p', { class: 'quiet small' }, `House rule (simulated): ${z.normal}`));
+  d.append(...real ? [el('h3', {}, '2. The AI looked again and says')] : [], el('p', { class: `verdict ${s}` }, `${MARK[s]} ${WORD[s]}`));
   const me = mine(a);
   if (me && me.status !== a.status) d.append(el('p', {}, `You moved this from "${WORD[a.status]}"${me.why ? `: ${me.why}` : '.'}`));
 
@@ -91,7 +101,7 @@ function drawDetail() {
       d.append(el('h3', {}, 'The three checks did not agree, so a person decides'),
         el('ul', { class: 'runs' }, ...a.runs.map(r => el('li', {}, el('span', { class: r.verdict }, `${MARK[r.verdict]} ${WORD[r.verdict]}: `), r.reason))));
     } else {
-      d.append(el('h3', {}, 'Why'), el('p', { class: 'reason' }, a.reason));
+      d.append(el('p', { class: 'reason' }, a.reason));
       if (a.what_i_see) d.append(el('h3', {}, 'What is visible'), el('p', {}, a.what_i_see));
     }
     if (a.settle) d.append(el('h3', {}, 'What would settle it'), el('p', {}, a.settle));
@@ -100,11 +110,11 @@ function drawDetail() {
   } else d.append(el('p', { class: 'quiet' }, a.category === 'drone' ? 'This is about the drone, not about the property. The second look does not judge it.' : 'For information. The second look does not judge it.'));
 
   if (status(a) !== 'stop' && a.group === 'judged' || a.group === 'note')
-    d.append(el('div', { class: 'do' }, el('h3', {}, 'Do this'), el('p', {}, a.status === 'cant_tell' ? 'Look at the pictures below and decide.' : DO[a.action] || DO.ask_guard_to_check), a.action_note && el('p', { class: 'quiet' }, a.action_note)));
+    d.append(el('div', { class: 'do' }, el('h3', {}, real ? '3. What to do' : 'What to do'), el('p', {}, a.status === 'cant_tell' ? 'Look at the pictures below and decide.' : DO[a.action] || DO.ask_guard_to_check), a.action_note && el('p', { class: 'quiet' }, a.action_note)));
 
   if (a.group === 'judged') drawVote(d, a, me);
   if (a.steps) {
-    d.append(el('h3', {}, 'What it checked'), el('ol', { class: 'steps' }, ...a.steps.map((s, i) => el('li', {},
+    d.append(el('h3', {}, 'How the AI checked'), el('ol', { class: 'steps' }, ...a.steps.map((s, i) => el('li', {},
       el('div', {}, `${i + 1}. ${TOOL[s.tool] || s.tool}`), s.input.why && el('div', { class: 'quiet small' }, s.input.why),
       s.img ? el('button', { class: 'thumb', 'aria-label': `Open the picture of step ${i + 1} larger`, onclick: () => big(s.img, s.input.why) }, el('img', { src: s.img, alt: `${TOOL[s.tool]}: ${s.input.why || ''}`, loading: 'lazy' }))
         : s.result && el('pre', { tabindex: '0' }, s.result)))));
@@ -141,7 +151,7 @@ async function show(f) {
   const typed = mode === 'simulated', p = $('picture'), t = ++ticket;
   $('typed').hidden = !typed; p.hidden = typed; $('marks').textContent = '';
   const row = line(), i = row.indexOf(f); $('prev').disabled = i <= 0; $('next').disabled = i >= row.length - 1;
-  $('back').hidden = !chosen || f.id === chosen.frame; $('showboxes').parentElement.hidden = $('play').hidden = typed;
+  $('back').hidden = !chosen || f.id === chosen.frame; $('showboxes').parentElement.hidden = $('play').hidden = $('legend').hidden = typed;
   if (typed) {
     $('typed').replaceChildren(el('p', { class: 'quiet' }, 'Simulated frame: a typed sentence, no picture'), el('p', {}, f.summary));
     $('facts').textContent = f.tel ? `${f.t}  height ${f.tel.global_position.height} m  battery ${f.tel.battery.percent}%  (simulated)` : `${f.t}  position data missing (simulated)`;

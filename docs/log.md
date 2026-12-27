@@ -115,3 +115,4 @@ Format: time (IST) · what we wanted · what happened · what was wrong · what 
 - **My mistake:** a third backup model made one question take more than 55 seconds. Removed; all models together now share one 45-second budget, then the page shows matching pictures. Both faults have a test. Ask is not part of the frozen evening test.
 - **Saved answer for 14:00:** copied word for word from the real answer the live site gave at 21:17 (Gemini 3.5 Flash-Lite), not written by hand.
 - **Report finished** with the user's own answers in four places. **Decision by the user: record and submit tonight**, with the 5 unfinished evening cases stated openly. The numbers stay as they are.
+- **Clearer page (asked for by the user):** one line says what the product does, four numbers show what happened to the alerts, three example buttons, a legend under the picture, and each alert reads "the rule said, the AI says, what to do". No data or AI result changed.

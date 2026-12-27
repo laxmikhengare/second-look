@@ -7,11 +7,11 @@ Without your voice the video is rejected. Length must be 5 to 8 minutes.
 
 | Time | Show | Points to make |
 |---|---|---|
-| 0:00 | Today page, the headline | Who you are. Guards stop trusting alarms. Mine checks each alert again and shows what it stopped |
+| 0:00 | Today page: the first line and the four numbers | Who you are. Guards stop trusting alarms. Mine checks each alert again and shows what it stopped |
 | 0:30 | Click "Replay the day", let it run, stop it | Two drones, one full 4K picture about every 8 seconds, one shared map. Say: this replays results computed earlier |
-| 1:20 | 10:55, "Person not moving", grass | The rule thinks someone may need help. It is a red fire hydrant. Show what the AI checked |
-| 2:00 | 11:08, "Vehicle stopped at Bus pull-in" | Vests, cones, a white pickup: a road crew. Scroll "This spot through the day" |
-| 2:40 | 10:47, "Vehicle stopped", entrance loop | Not everything is harmless. There since at least 10:42, no-parking loop. Show "Ask the guard to check" |
+| 1:20 | Click the example "A person who is not a person" | The rule thinks someone may need help. It is a red fire hydrant. Show what the AI checked |
+| 2:00 | Click "A truck where buses stop" | Vests, cones, a white pickup: a road crew. Scroll "This spot through the day" |
+| 2:40 | Click "A pickup nobody can explain" | Not everything is harmless. There since at least 10:42, no-parking loop. Show "Ask the guard to check" |
 | 3:20 | Search: trucks. Then Ask: click "Was anyone at the entrance at 14:00?" and "How long was the pickup…" | No drone was flying then, so the honest answer is "can't tell". Say these are saved answers. Do not click the other questions or "Ask again live" tonight |
 | 4:10 | Try it: "Person loitering", 00:01, main gate. Then "Smoke coming from the roof", 02:10, garage | Typed frames use the same rules. An emergency is red at once and the AI can never stop it |
 | 4:50 | Proof page, then one mistake (17:19, the crew's pickup) | "12 of 15 false alarms were stopped. Five more cases are not finished, because the free AI limit ran out." No real alert was in the evening test, so the most important number is still missing |

@@ -133,3 +133,15 @@ button.small { font-size: 13px; min-height: 0; }
 .miss { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); } .miss .thumb { padding: 0; overflow: hidden; align-self: start; } .miss img { display: block; width: 100%; height: auto; }
 .plainlist { padding-left: 20px; } .plainlist li { margin-bottom: 6px; max-width: 90ch; }
 @media (max-width: 760px) { .miss { grid-template-columns: 110px minmax(0, 1fr); } #proof { padding: 14px; } #spot { padding: 0 14px; } .bar { flex-wrap: wrap; } .bar #facts { flex: 1 1 100%; order: 5; } nav a { font-size: 14px; } .scroll td, .scroll th { min-width: 78px; } }
+
+.tally { display: grid; grid-template-columns: 1.15fr 1fr 1.25fr 1.15fr; gap: 10px; margin: 12px 0 10px; }
+.card { display: flex; align-items: center; gap: 12px; text-align: left; padding: 8px 14px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); }
+.card b { font-size: 24px; font-weight: 600; line-height: 1.2; white-space: nowrap; } .card strong { display: block; font-weight: 600; } .card small { display: block; color: var(--quiet); font-size: 13px; }
+div.card { background: none; border-color: transparent; padding-left: 0; }
+.start { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; } .summary { font-size: 15px; }
+.list h2 small { font-weight: 400; margin-top: 1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; color: var(--quiet); font-size: 13px; } .legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
+.k-spot { border-color: #FF6459 !important; border-radius: 50%; } .k-zone { border-color: var(--send) !important; } .k-person { border-color: #fff !important; } .k-vehicle { border-color: var(--link) !important; }
+.detail h3.first { margin-top: 0; } .detail .verdict { font-size: 18px; margin-bottom: 4px; }
+@media (max-width: 1100px) { .tally { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 760px) { .tally { gap: 8px; } .card { padding: 8px 10px; gap: 8px; } .card b { font-size: 19px; } .legend { padding: 0 14px; } .start { gap: 6px; } .start .quiet { flex: 1 1 100%; } .start button { min-height: 44px; font-size: 14px; } #subline, .card small { font-size: 12.5px; } }

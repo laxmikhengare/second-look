@@ -35,6 +35,8 @@
   <section id="today" aria-label="Today">
     <div class="top">
       <p id="headline" class="headline">Loading the day…</p>
+      <div id="tally" class="tally" role="group" aria-label="What happened to the alerts"></div>
+      <div id="start" class="start" role="group" aria-label="Examples to start with"></div>
       <p id="summary" class="summary" hidden></p>
       <p id="subline" class="quiet"></p>
     </div>
@@ -46,13 +48,14 @@
           <svg id="marks" viewBox="0 0 3840 2160" aria-hidden="true"></svg>
           <div id="typed" class="typed" hidden></div>
         </div>
+        <p id="legend" class="legend"><span><i class="k-spot"></i>What the alert is about</span><span><i class="k-zone"></i>Place where it happened</span><span><i class="k-person"></i>Person</span><span><i class="k-vehicle"></i>Vehicle</span></p>
         <div class="under">
           <div class="bar">
             <button id="prev" aria-label="Previous picture">‹</button>
             <button id="next" aria-label="Next picture">›</button>
             <span id="facts" class="mono"></span>
             <button id="play" class="text">Replay the day</button>
-            <label class="check"><input type="checkbox" id="showboxes" checked> Boxes</label>
+            <label class="check"><input type="checkbox" id="showboxes" checked> Show boxes</label>
           </div>
           <p id="caption"></p>
           <button id="back" class="link" hidden>Back to the alert's picture</button>
