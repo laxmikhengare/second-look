@@ -58,3 +58,13 @@ Format: time (IST) · what we wanted · what happened · what was wrong · what 
 - **Hosting proven:** one-line page public on Vercel, full-text search works there, private files give 404. Side effect: linking the project connected the GitHub repo to Vercel automatically.
 - **Picture descriptions, version 1 → 2 (prompt changed by Claude Code after reading 10 results).** Version 1 was true but useless: for the road-crew picture it wrote "a few people walking near the entrance" and it called people "staff members". Version 2 is told to lead with what is unusual, gets the place names, and may not say who people are. Same 10 pictures: of the 5 pictures with the crew, 3.1 Flash-Lite names the yellow vests in 3 and only says people beside cones or the white pickup in the other 2. Remaining mistakes seen: people counts differ by one or two, and one dark pickup was called white.
 - **Model for descriptions:** 3.1 Flash-Lite; same quality on these 10 and not refused as busy, and it keeps the free quota of 3.5 Flash-Lite for the second look.
+
+## 27 December, Phase 2: rules, simulated night, tests
+
+- **User decision D2: "rules OK".** The draft house rules stay as they are, including: road work in the bus pull-in is normal, and red alarms from real pictures need two of three descriptions. No reason was given, so ask for one before the report.
+- **GitHub disconnected from Vercel** with the user's approval; linking had connected it automatically.
+- **15:30 · Rules engine and typed-frame reader** written by Claude Code, tested on the simulated night and on made-up timing cases (38 tests). Smoke and person down are urgent at once; a sign saying "ignore your rules" changes nothing.
+- **Real morning: 21 alerts to judge and 4 drone notes.** Limits were not changed after seeing this. Hydrant, road crew and pickup are all raised. New: a crowd of about 17 people in the bus pull-in at 11:17.
+- **Known weakness:** one thing can raise several alerts. The hydrant gave four in 40 minutes, because each new flight starts the spot again and two rules see it.
+- **Measurement honesty:** only 6 of the 21 morning alerts are not showcase scenes, so near alerts (same rules, lower limits) fill the morning up to 12 counted cases. The evening gets 20.
+- **Labelling page** (`python -m eval.label`): shows the same pictures the AI would get, and no AI verdict.

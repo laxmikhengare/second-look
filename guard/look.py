@@ -276,3 +276,19 @@ def decide(verdicts):
     if all(v == "stop" for v in verdicts):
         return "stop"
     return "send" if "stop" not in verdicts and verdicts.count("send") >= 2 else "cant_tell"
+
+
+RULE_TEXT = {"people_stay": "people stay in this place for {people_min} minutes or more", "person_still": "one person has not moved from one spot for 5 minutes or more and may need help",
+             "vehicle_stays": "a vehicle stands on one spot for {vehicle_min} minutes or more", "crowd": "10 or more people in one place in two pictures in a row", "after_hours": "somebody is here outside site hours"}
+
+
+def facts(a, site):
+    """the text of the first message. Every number was measured by code. a: alert with datetimes and the measured counts"""
+    z = site["zones"].get(a["zone"], {})
+    s = f"ALERT {a['id']}\nRule: {RULE_TEXT[a['rule']].format(**z)}\nPlace: {z.get('name', 'unknown')}. House rule: {z.get('normal', 'none')}\n"
+    s += f"First seen {'at least since ' if a.get('since_start') else ''}{a['t_from']:%H:%M:%S}, alert raised {a['raised_at']:%H:%M:%S} ({(a['raised_at'] - a['t_from']).total_seconds() / 60:.0f} minutes)."
+    if a.get("seen"):
+        s += f"\nSeen in {a['seen']} of {a['watchable']} pictures in which this place could be watched." + (f" Usually {a['usual']} people." if a["rule"] in ("people_stay", "crowd") else "")
+    if a.get("again"):
+        s += "\nThis is a repeat: the same rule was raised here before and it is still going on. Judge what is there now, it may have changed."
+    return s
