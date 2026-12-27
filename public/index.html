@@ -27,6 +27,7 @@
     <a href="#search" data-tab="search">Search</a>
     <a href="#ask" data-tab="ask">Ask</a>
     <a href="#try" data-tab="try">Try it</a>
+    <a href="#proof" data-tab="proof">Proof</a>
   </nav>
 </header>
 
@@ -50,6 +51,7 @@
             <button id="prev" aria-label="Previous picture">‹</button>
             <button id="next" aria-label="Next picture">›</button>
             <span id="facts" class="mono"></span>
+            <button id="play" class="text">Replay the day</button>
             <label class="check"><input type="checkbox" id="showboxes" checked> Boxes</label>
           </div>
           <p id="caption"></p>
@@ -57,6 +59,7 @@
         </div>
         <div id="timeline" class="timeline"></div>
         <p id="timenote" class="quiet small"></p>
+        <div id="spot" hidden><h3 id="spothead"></h3><div id="strip" class="strip" tabindex="0" role="group" aria-label="The same spot through the day"></div></div>
       </div>
       <article id="detail" class="detail" aria-label="The chosen alert"></article>
     </div>
@@ -112,6 +115,8 @@
       </div>
     </div>
   </section>
+
+  <section id="proof" aria-label="Proof" hidden><h2>How often is it right?</h2><div id="proofbody"><p class="quiet">Loading…</p></div></section>
 </main>
 
 <dialog id="big" aria-label="Larger picture"><form method="dialog"><button aria-label="Close">Close</button></form><img id="bigimg" alt=""><p id="bigtext"></p></dialog>

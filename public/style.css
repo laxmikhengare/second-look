@@ -90,6 +90,7 @@ footer { border-top: 1px solid var(--line); padding: 14px 20px; color: var(--qui
 
 @media (min-width: 1101px) { .list, .detail { max-height: calc(100vh - 60px); overflow: auto; position: sticky; top: 0; } }
 @media (max-width: 1100px) { .columns { grid-template-columns: 260px minmax(0, 1fr); } .detail { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); } }
+@media (max-width: 900px) { header { gap: 12px; } nav a { padding: 0 9px; } }
 @media (max-width: 760px) {
   body { padding-bottom: 56px; }
   header { flex-wrap: wrap; gap: 4px 12px; padding: 10px 14px; } .day { flex: 1 1 100%; } .day select { width: 100%; margin: 2px 0 0; }
@@ -123,3 +124,12 @@ button.small { font-size: 13px; min-height: 0; }
 #tryout .answer:first-child { border-top: 0; margin-top: 0; padding-top: 4px; }
 .edge-urgent { border-color: var(--urgent); } .edge-send { border-color: var(--send); }
 @media (max-width: 760px) { #ask, #try { padding: 14px; } .trygrid { grid-template-columns: minmax(0, 1fr); gap: 20px; } #askform { flex-wrap: wrap; } #askform label { flex: 1 1 100%; } nav a { padding: 0 6px; } button { min-height: 44px; } }
+.checking { color: var(--quiet); } .timeline [data-s=checking] { fill: var(--quiet); }
+.bar button.text { font-size: 14px; } #stage { cursor: crosshair; } #marks .here { fill: none; stroke: var(--link); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+#spot h3 { font-size: 13px; font-weight: 600; color: var(--quiet); margin: 16px 0 6px; }
+.strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; } .strip button { flex: 0 0 150px; padding: 0; overflow: hidden; border-color: var(--line); } .strip img, .strip canvas { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; } .strip span { display: block; padding: 4px 6px; }
+#proof { padding: 18px 20px; max-width: 1100px; } #proof h2 { font-size: 20px; font-weight: 600; margin-bottom: 10px; } #proof h3 { font-size: 16px; font-weight: 600; margin: 28px 0 8px; }
+.warn { border-left: 3px solid var(--cant_tell); padding: 4px 12px; margin: 12px 0; } .scroll { overflow-x: auto; margin-top: 18px; } .scroll td { font-variant-numeric: tabular-nums; }
+.miss { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); } .miss .thumb { padding: 0; overflow: hidden; align-self: start; } .miss img { display: block; width: 100%; height: auto; }
+.plainlist { padding-left: 20px; } .plainlist li { margin-bottom: 6px; max-width: 90ch; }
+@media (max-width: 760px) { .miss { grid-template-columns: 110px minmax(0, 1fr); } #proof { padding: 14px; } #spot { padding: 0 14px; } .bar { flex-wrap: wrap; } .bar #facts { flex: 1 1 100%; order: 5; } nav a { font-size: 14px; } .scroll td, .scroll th { min-width: 78px; } }

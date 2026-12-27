@@ -6,7 +6,7 @@ from google.genai import types
 from guard import db, llm
 
 ROUNDS, SECONDS = 6, 45
-MODELS = ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite")          # each model has its own free daily limit, so the second one is a real backup
+MODELS = ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash")          # each model has its own free daily limit, so the others are real backups
 KINDS = {"real": ["person", "car", "truck", "bus", "object"], "simulated": ["person", "car", "truck", "bus", "animal", "object", "smoke", "fire"]}
 
 SYSTEM = """You answer questions about one day of drone pictures of one property. Use only what the tools return.

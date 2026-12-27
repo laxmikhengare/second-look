@@ -1,14 +1,14 @@
 // Second Look: the page. Plain JavaScript. Text from data always goes in as text, never as HTML.
 const $ = id => document.getElementById(id);
-const WORD = { send: 'Needs a person', stop: 'Stopped', cant_tell: "Can't tell", urgent: 'Urgent', note: 'Note' };
-const MARK = { send: '▲', stop: '●', cant_tell: '◆', urgent: '⬢', note: '–' };
+const WORD = { checking: 'Being checked', send: 'Needs a person', stop: 'Stopped', cant_tell: "Can't tell", urgent: 'Urgent', note: 'Note' };
+const MARK = { checking: '○', send: '▲', stop: '●', cant_tell: '◆', urgent: '⬢', note: '–' };
 const DO = { ask_guard_to_check: 'Ask the guard to check.', call_site_manager: 'Call the site manager.', call_emergency_services: 'Call emergency services.', fly_closer: 'Fly closer.',
   keep_watching: 'Keep watching.', no_action: 'Nothing to do.', check_drone: 'Check the drone.', send_drone: 'Send a drone.', return_to_dock: 'Bring the drone back.' };
 const TOOL = { zoom: 'Zoomed in', same_spot: 'Looked at the same spot earlier', was_visible: 'Asked if the place was being watched', zone_history: 'Counted people and vehicles over time' };
 const KIND = { person: 'Person', car: 'Car', truck: 'Truck or pickup', bus: 'Bus', object: 'Object', fire: 'Fire', smoke: 'Smoke', animal: 'Animal' };
 
-const TABS = ['today', 'search', 'ask', 'try'];
-let mode = 'real', saved = { summary: {}, answers: {} }, talk = [], typed = [], day, night, frames = new Map(), here, chosen, boxes = {}, limit = 24, last = null, ticket = 0;
+const TABS = ['today', 'search', 'ask', 'try', 'proof'];
+let clock = null, timer = null, results, mode = 'real', saved = { summary: {}, answers: {} }, talk = [], typed = [], day, night, frames = new Map(), here, chosen, boxes = {}, limit = 24, last = null, ticket = 0;
 
 function el(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
@@ -32,18 +32,20 @@ const store = { all() { try { return JSON.parse(localStorage.getItem('second-loo
   set(id, v) { const a = this.all(); v ? a[id] = v : delete a[id]; try { localStorage.setItem('second-look', JSON.stringify(a)); } catch { /* private window: it lasts until the page closes */ } } };
 const mine = a => store.all()[a.id];
 const status = a => mine(a)?.status || a.status;
-const look = a => a.group === 'note' ? 'note' : a.severity === 'urgent' && status(a) === 'send' ? 'urgent' : status(a);
+const waiting = a => clock != null && a.group === 'judged' && clock - secs(a.at) < 90;
+const past = a => clock == null || secs(a.at) <= clock;
+const look = a => waiting(a) ? 'checking' : a.group === 'note' ? 'note' : a.severity === 'urgent' && status(a) === 'send' ? 'urgent' : status(a);
 const data = () => mode === 'real' ? day : night;
 
 /* ---------- list and headline ---------- */
 function drawTop() {
-  const all = data().alerts, j = all.filter(a => a.group === 'judged'), n = s => j.filter(a => a.status === s).length, notes = all.length - j.length;
+  const all = data().alerts, j = all.filter(a => a.group === 'judged'), n = s => j.filter(a => a.status === s).length, notes = all.length - j.length, open_ = j.filter(a => a.unfinished).length;
   const h = $('headline'), sum = saved.summary[mode]; h.textContent = '';
   $('summary').hidden = !sum || sum.by === 'template';
   if (sum) $('summary').replaceChildren(sum.text, ' ', el('span', { class: 'quiet small' }, '(written by AI from the alerts)'));
   if (mode === 'real') {
     h.append(`The rules raised ${j.length} alerts${day.released === 'morning' ? ' this morning' : ' on this day'}. After a second look, `, el('b', { class: 'stop' }, `${n('stop')} were stopped with a reason`), ', ',
-      el('b', { class: 'send' }, `${count(n('send'), 'needs', 'need')} a person`), ' and ', el('b', { class: 'cant_tell' }, `${n('cant_tell')} can't be told`), '.');
+      el('b', { class: 'send' }, `${count(n('send'), 'needs', 'need')} a person`), ' and ', el('b', { class: 'cant_tell' }, `${n('cant_tell')} can't be told`), open_ ? ` (${open_} of them only because a check is still missing).` : '.');
     $('subline').textContent = `Two drones, one picture about every 8 seconds, 10:41 to 11:22${day.released === 'morning' ? '' : ' and 16:56 to 17:38'}. Plus ${count(notes, 'note', 'notes')} about the drones themselves.${day.released === 'morning' ? ' The evening flights are added after the accuracy test.' : ''}`;
   } else {
     h.append(`${j.length} alerts, and `, el('b', { class: 'send' }, 'all of them went straight to a person'), '.');
@@ -52,10 +54,10 @@ function drawTop() {
 }
 function drawList() {
   const box = $('list'), all = data().alerts, inside = box.contains(document.activeElement); box.textContent = '';
-  const groups = [['send', 'Needs a person'], ['cant_tell', "Can't tell"], ['stop', 'Stopped'], ['note', 'Notes']];
+  const groups = [['checking', 'Being checked'], ['send', 'Needs a person'], ['cant_tell', "Can't tell"], ['stop', 'Stopped'], ['note', 'Notes']];
   for (const [g, name] of groups) {
-    const rows = all.filter(a => g === 'note' ? a.group === 'note' : a.group !== 'note' && status(a) === g);
-    if (mode === 'simulated' && !rows.length) continue;
+    const rows = all.filter(a => g === 'note' ? a.group === 'note' : a.group !== 'note' && (waiting(a) ? 'checking' : status(a)) === g).filter(past);
+    if ((mode === 'simulated' || g === 'checking') && !rows.length) continue;
     box.append(el('h2', {}, name, el('span', {}, String(rows.length))));
     if (!rows.length) box.append(el('p', { class: 'none' }, 'None.'));
     for (const a of rows) {
@@ -82,7 +84,10 @@ function drawDetail() {
 
   if (a.group === 'judged' && mode === 'real') {
     const split = a.status === 'cant_tell' && new Set(a.runs.map(r => r.verdict)).size > 1;
-    if (split) {
+    if (a.unfinished) {
+      d.append(el('h3', {}, 'Not finished, so a person decides'), el('p', { class: 'reason' }, `Only ${a.runs.length} of 3 checks have run. A stop needs all three.`),
+        el('ul', { class: 'runs' }, ...a.runs.map(r => el('li', {}, el('span', { class: r.verdict }, `${MARK[r.verdict]} ${WORD[r.verdict]}: `), r.reason))));
+    } else if (split) {
       d.append(el('h3', {}, 'The three checks did not agree, so a person decides'),
         el('ul', { class: 'runs' }, ...a.runs.map(r => el('li', {}, el('span', { class: r.verdict }, `${MARK[r.verdict]} ${WORD[r.verdict]}: `), r.reason))));
     } else {
@@ -106,7 +111,7 @@ function drawDetail() {
     const ev = links(a.evidence);
     if (ev.length) d.append(el('h3', {}, 'Pictures it named as proof'), el('div', { class: 'buttons' }, ...ev));
     const same = a.runs.filter(r => r.verdict === a.status).length;
-    d.append(el('p', { class: 'quiet small' }, a.status === 'cant_tell' ? 'Checked 3 times. ' : `Checked 3 times, ${same} of 3 gave this answer. `, 'Stopping needs all three. Above is the trail of one check.'));
+    d.append(el('p', { class: 'quiet small' }, a.status === 'cant_tell' ? `Checked ${count(a.runs.length, 'time', 'times')}. ` : `Checked 3 times, ${same} of 3 gave this answer. `, 'Stopping needs all three. Above is the trail of one check.'));
   }
 }
 function drawVote(d, a, me) {
@@ -136,7 +141,7 @@ async function show(f) {
   const typed = mode === 'simulated', p = $('picture'), t = ++ticket;
   $('typed').hidden = !typed; p.hidden = typed; $('marks').textContent = '';
   const row = line(), i = row.indexOf(f); $('prev').disabled = i <= 0; $('next').disabled = i >= row.length - 1;
-  $('back').hidden = !chosen || f.id === chosen.frame; $('showboxes').parentElement.hidden = typed;
+  $('back').hidden = !chosen || f.id === chosen.frame; $('showboxes').parentElement.hidden = $('play').hidden = typed;
   if (typed) {
     $('typed').replaceChildren(el('p', { class: 'quiet' }, 'Simulated frame: a typed sentence, no picture'), el('p', {}, f.summary));
     $('facts').textContent = f.tel ? `${f.t}  height ${f.tel.global_position.height} m  battery ${f.tel.battery.percent}%  (simulated)` : `${f.t}  position data missing (simulated)`;
@@ -165,7 +170,73 @@ function draw(f, list) {
   if (a?.x != null && f.id === a.frame) m.append(svg('circle', { cx: a.x, cy: a.y, r: 90, class: 'spot' }));
 }
 const line = () => mode === 'real' ? day.frames.filter(f => f.drone === here.drone) : night.frames;
-function step(n) { const r = line(), f = r[r.indexOf(here) + n]; if (f) show(f); }
+function step(n) { stopReplay(); const r = line(), f = r[r.indexOf(here) + n]; if (f) show(f); }
+
+/* ---------- the same spot through the day ---------- */
+function drawStrip() {
+  const a = chosen; $('spot').hidden = mode !== 'real' || !a?.strip?.length; if ($('spot').hidden) return;
+  $('spothead').textContent = 'This spot through the day (click any place in the picture to follow it)';
+  $('strip').replaceChildren(...a.strip.map(i => shot(i, el('img', { src: `crops/${a.id}/s_${i}.avif`, alt: '', loading: 'lazy', width: 400, height: 300 }))));
+}
+const shot = (i, pic) => el('button', { onclick: () => { stopReplay(); show(frames.get(i)); }, 'aria-label': `Open ${frames.get(i).t}, drone ${i[1]}` }, pic, el('span', { class: 'mono' }, `${frames.get(i).t.slice(0, 5)} D${i[1]}`));
+function followSpot(e) {
+  if (mode !== 'real' || !here.H) { if (mode === 'real') $('say').textContent = 'This picture is not on the map.'; return; }
+  const r = $('stage').getBoundingClientRect(), g = move(here.H, [(e.clientX - r.left) / r.width * 3840, (e.clientY - r.top) / r.height * 2160]); if (!g) return;
+  const ok = day.frames.filter(f => f.H).map(f => [f, move(inverse(f.H), g)]).filter(([, p]) => p && p[0] > 200 && p[0] < 3640 && p[1] > 150 && p[1] < 2010);
+  if (!ok.length) return;
+  const n = Math.min(16, ok.length), pickd = [...new Set([...Array(n).keys()].map(i => Math.round(i * (ok.length - 1) / Math.max(1, n - 1))))].map(i => ok[i]);
+  $('spot').hidden = false; $('spothead').replaceChildren('The place you clicked, through the day (small preview) ', chosen?.strip ? el('button', { class: 'link small', onclick: drawStrip }, "Back to the alert's spot") : '');
+  $('strip').replaceChildren(...pickd.map(([f, [x, y]]) => {
+    const c = el('canvas', { width: 200, height: 150 }), im = new Image();
+    im.onload = () => c.getContext('2d').drawImage(im, x / 3 - 67, y / 3 - 50, 133, 100, 0, 0, 200, 150);
+    im.src = `frames/${f.id}.avif`; return shot(f.id, c);
+  }));
+  $('marks').querySelector('.here')?.remove(); $('marks').append(svg('circle', { cx: (e.clientX - r.left) / r.width * 3840, cy: (e.clientY - r.top) / r.height * 2160, r: 70, class: 'here' }));
+  $('strip').scrollLeft = 0;
+}
+
+/* ---------- replay ---------- */
+function stopReplay() { if (!timer) return; clearInterval(timer); timer = null; clock = null; $('play').textContent = 'Replay the day'; $('timenote').textContent = $('timenote').dataset.text; drawList(); drawNow(); }
+function replay() {
+  if (timer) return stopReplay();
+  const all = day.frames; let i = 0, shown = '';
+  $('play').textContent = 'Stop the replay';
+  timer = setInterval(() => {
+    if (i >= all.length) return stopReplay();
+    const f = all[i]; i += 2; clock = secs(f.t);
+    const key = day.alerts.filter(past).map(a => a.id + waiting(a)).join(); show(f);
+    if (key !== shown) { shown = key; drawList(); }
+    $('timenote').textContent = `${f.t}. Replay of results computed earlier, about 60 times faster than the day.`;
+  }, 250);
+}
+
+/* ---------- proof ---------- */
+async function drawProof() {
+  const box = $('proofbody');
+  if (!results) try { results = await get('data/results.json'); } catch (e) { box.textContent = 'The results could not be loaded.'; return; }
+  if (!results) { box.textContent = 'The accuracy test is not finished yet.'; return; }
+  const e = results.evening, m = results.morning, c = e.counted, k = c.false_alarms_stopped, left = e.rows.filter(r => !r.showcase).length - c.cases, pc = v => `${Math.round(v * 100)}%`;
+  const row = (name, h) => { const x = h.counted; return [name, String(x.cases), String(x.real_alerts), `${x.false_alarms_stopped.k} of ${x.false_alarms_stopped.n}`, String(x.false_alarms_cant_tell), String(x.false_alarms_sent), `${pc(x.false_alarms_stopped.range95[0])} to ${pc(x.false_alarms_stopped.range95[1])}`]; };
+  const wrong = h => h.rows.filter(r => r.runs.length === 3 && (r.label === 'B') !== (r.status === 'stop'));
+  const card = r => el('article', { class: 'miss' }, el('button', { class: 'thumb', onclick: () => r.alert ? location.hash = `today/${r.alert}` : open(r.frame), 'aria-label': `Open the picture: ${r.text}` }, el('img', { src: r.alert ? `crops/${r.alert}/s_${nearest(r)}.avif` : `frames/${r.frame}.avif`, alt: '', loading: 'lazy' })),
+    el('div', {}, el('p', { class: `verdict ${r.status}` }, `${MARK[r.status]} ${WORD[r.status]}`), el('p', {}, r.text), el('p', { class: 'quiet' }, `Right answer: no need. ${r.note}.`), el('p', { class: 'quiet small' }, `What it said: ${r.reasons[r.runs.findIndex(v => v !== 'stop')]}`)));
+  box.replaceChildren(
+    el('p', { class: 'headline' }, 'In the evening test, ', el('b', { class: 'stop' }, `${k.k} of ${k.n} false alarms were stopped`), `. ${c.false_alarms_sent} went to a person and ${c.false_alarms_cant_tell} could not be decided.`),
+    left ? el('p', { class: 'warn' }, `Not finished: ${left} more evening cases are still missing one of their three checks. They are not counted here.`) : '',
+    el('p', { class: 'warn' }, 'What this does not show: none of the evening cases was a real alert, so we cannot say how often a real one would be wrongly stopped. In the morning one real alert (the pickup, raised 3 times) was sent every time, but the instructions were written knowing that scene.'),
+    el('div', { class: 'scroll' }, el('table', { class: 'rows' }, el('thead', {}, el('tr', {}, ...['', 'Cases', 'Real alerts', 'False alarms stopped', "Can't tell", 'Sent to a person', '95% range'].map(h => el('th', {}, h)))), el('tbody', {}, ...[row('Evening: the test', e), row('Morning: used for tuning', m)].map(r => el('tr', {}, ...r.map(v => el('td', {}, v))))))),
+    el('h3', {}, 'Every evening mistake'), ...wrong(e).map(card), el('h3', {}, 'Every morning mistake'), ...wrong(m).map(card),
+    el('h3', {}, 'How it was tested'), el('ul', { class: 'plainlist' }, ...[
+      'Instructions and limits were set on the morning only, then frozen. The evening was run once after that.',
+      'Labels: proposed by Claude from the pictures, before any answer of the second look was opened, then checked by the author. The author labelled the first case alone.',
+      `Left out of the counts: ${m.showcase.cases} morning and ${e.rows.filter(r => r.showcase).length} evening cases that show things the instructions were built with (hydrant, road crew, utility box, pickup).`,
+      'Some cases come from the same rules with lower limits, to have enough of them. Several cases show the same road crew, so they are not independent.',
+      `The three checks disagreed on ${m.runs_disagreed} of ${m.all} morning and ${e.runs_disagreed} of ${e.all} finished evening cases.`,
+      `One check took about ${Math.round(e.seconds_median_run)} seconds, most of it waiting for a busy free service. At normal prices one alert would cost about $${e.paid_price_per_alert.toFixed(3)}. We paid nothing.`].map(t => el('li', {}, t))),
+    el('h3', {}, 'Not tested'), el('ul', { class: 'plainlist' }, ...['Night pictures, rain or snow, and any other site.', 'Anything quicker than 8 seconds: that is the time between two pictures.', 'Whether trees or roofs hide a place that counts as watched.', 'Real emergencies. Smoke and people lying down exist only as typed, simulated frames.'].map(t => el('li', {}, t))));
+}
+const nearest = r => { const a = day.alerts.find(a => a.id === r.alert), t = secs(frames.get(r.frame)?.t || '00:00:00'); return a.strip.reduce((m, i) => Math.abs(secs(tOf(i)) - t) < Math.abs(secs(tOf(m)) - t) ? i : m); };
+const tOf = i => `${i.slice(3, 5)}:${i.slice(5, 7)}:${i.slice(7, 9)}`;
 
 /* ---------- timeline ---------- */
 let scale;
@@ -199,17 +270,18 @@ function drawTimeline() {
     const r = s.getBoundingClientRect(), y = (e.clientY - r.top) / r.height * 104, t = scale.T((e.clientX - r.left) / r.width * W);
     const pool = day.frames.filter(f => y < 32 ? true : f.drone === (y < 55 ? 'D1' : 'D2'));
     const near = (v, g) => v.reduce((m, f) => Math.abs(g(f) - t) < Math.abs(g(m) - t) ? f : m);
-    if (y < 32) location.hash = `today/${near(day.alerts, a => secs(a.at)).id}`; else show(near(pool, f => secs(f.t)));
+    stopReplay(); if (y < 32) location.hash = `today/${near(day.alerts.filter(a => a.group === 'judged'), a => secs(a.at)).id}`; else show(near(pool, f => secs(f.t)));
   });
   box.append(s);
-  $('timenote').textContent = 'Grey bars: a drone is in the air. Shapes: alerts. ' + (parts.length < 2 ? 'No drone flew between 11:22 and 16:56.' : 'Long times without a drone are squeezed.');
+  const note = 'Grey bars: a drone is in the air. Shapes: alerts. ' + (parts.length < 2 ? 'No drone flew between 11:22 and 16:56.' : 'Long times without a drone are squeezed.');
+  $('timenote').dataset.text = note; if (!timer) $('timenote').textContent = note;
   drawNow();
 }
 function drawNow() {
   const n = $('now'); if (!n || !here || mode !== 'real') return;
   const x = scale.X(secs(here.t)); n.setAttribute('x1', x); n.setAttribute('x2', x);
   const g = $('ticks'); g.textContent = '';
-  for (const a of day.alerts.filter(a => a.group === 'judged').sort((a, b) => (a === chosen) - (b === chosen)))
+  for (const a of day.alerts.filter(a => a.group === 'judged' && past(a)).sort((a, b) => (a === chosen) - (b === chosen)))
     g.append(svg('text', { x: scale.X(secs(a.at)), y: a === chosen ? 20 : 24, 'text-anchor': 'middle', class: a === chosen ? 'tick big' : 'tick', 'data-s': look(a) }, MARK[look(a)]));
 }
 
@@ -308,16 +380,17 @@ async function sendFrame() {
 
 /* ---------- moving around ---------- */
 async function setMode(m) {
+  stopReplay();
   if (m === 'simulated' && !night) night = await get('data/night.json');
   mode = m; $('mode').value = m; frames = new Map(data().frames.map(f => [f.id, f])); chosen = null;
   drawTop(); drawForm(); drawAsk();
 }
-function pick(a) { chosen = a; drawList(); drawDetail(); show(frames.get(a.frame)); if (mode === 'real') drawNow(); }
+function pick(a) { stopReplay(); chosen = a; drawList(); drawDetail(); show(frames.get(a.frame)); if (mode === 'real') drawNow(); drawStrip(); }
 async function route() {
   const [tab, id] = location.hash.slice(1).split('/'), t = TABS.includes(tab) ? tab : 'today';
   for (const s of TABS) $(s).hidden = s !== t;
   for (const a of document.querySelectorAll('nav a')) a.dataset.tab === t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-  if (t !== 'today') return;
+  if (t !== 'today') { stopReplay(); if (t === 'proof') { if (mode !== 'real') await setMode('real').then(() => pick(day.alerts.find(a => a.id === 'A02'))); drawProof(); } return; }
   if (id && /^S\d/.test(id) !== (mode === 'simulated')) await setMode(id[0] === 'S' ? 'simulated' : 'real');
   const all = data().alerts, a = all.find(a => a.id === id) || (!chosen && (mode === 'real' ? all.find(a => a.id === 'A02') : all.find(a => a.severity === 'urgent')) || (!chosen && all[0]));
   if (!$('timeline').childElementCount || mode !== 'real') drawTimeline();
@@ -331,6 +404,7 @@ $('mode').addEventListener('change', async e => {
 });
 $('prev').addEventListener('click', () => step(-1)); $('next').addEventListener('click', () => step(1));
 $('back').addEventListener('click', () => show(frames.get(chosen.frame)));
+$('play').addEventListener('click', replay); $('stage').addEventListener('click', followSpot);
 $('showboxes').addEventListener('change', () => draw(here, boxes[here.clip]?.[here.id] || []));
 document.addEventListener('keydown', e => {
   if ($('today').hidden || $('big').open || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, select, textarea')) return;

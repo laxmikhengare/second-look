@@ -38,9 +38,9 @@ def test_evening_is_hidden_until_the_ai_is_frozen(day):
 def test_every_judged_alert_has_reason_and_trail(day):
     ids = {f["id"] for f in day["frames"]}
     judged = [a for a in day["alerts"] if a["group"] == "judged"]
-    assert len(judged) == 21
+    assert len(judged) == (21 if day["released"] == "morning" else 39)
     for a in judged:
-        assert a["frame"] in ids and a["reason"] and len(a["runs"]) == 3 and set(a["evidence"]) <= ids
+        assert a["frame"] in ids and a["reason"] and (len(a["runs"]) == 3 or a["unfinished"] and a["status"] == "cant_tell") and set(a["evidence"]) <= ids
         if a["status"] == "stop":
             assert [r["verdict"] for r in a["runs"]] == ["stop"] * 3 and a["steps"] and a["evidence"]
         for s in a["steps"]:
@@ -57,6 +57,7 @@ def test_search_by_word_object_place_time():
     s, r = ask(kind="truck", zone="entrance", **{"from": "10:45", "to": "10:50"})
     assert s == 200 and r["total"] > 0 and all("10:45" <= x["t"][:5] <= "10:50" for x in r["rows"])
     assert ask(q="yellow vests", **{"from": "14:00", "to": "15:00"})[1]["total"] == 0
+    assert ask(kind="car", **{"from": "11:23", "to": "16:55"})[1]["total"] == 0
 
 
 def test_simulated_day_is_separate():
@@ -85,3 +86,17 @@ def test_no_key_or_private_text_in_public():
         if p.suffix in (".html", ".js", ".css", ".json", ".svg"):
             t = p.read_text()
             assert "AQ." not in t and "AIza" not in t and "FlytBase" not in t and "/Users/" not in t, p
+
+
+def test_accuracy_page_uses_the_measured_numbers(day):
+    r = json.loads((ROOT / "public/data/results.json").read_text())
+    if day["released"] == "morning":
+        assert r is None
+        return
+    m = json.loads((ROOT / "eval/results.json").read_text())
+    assert all(r[h]["counted"] == m[h]["counted"] and r[h]["complete"] == m[h]["complete"] for h in m)
+
+
+def test_strips_exist(day):
+    for a in day["alerts"]:
+        assert len(a["strip"]) <= 24 and all((ROOT / f"public/crops/{a['id']}/s_{i}.avif").exists() for i in a["strip"])

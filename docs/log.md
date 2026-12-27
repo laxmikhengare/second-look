@@ -100,3 +100,10 @@ Format: time (IST) · what we wanted · what happened · what was wrong · what 
 - **Bug found after the freeze, outside the frozen files:** in the whole-day run the stone structure on the lawn was "still there since 11:05" at 16:56, although nobody flew for five and a half hours. The runner now closes everything when no picture came for 5 minutes. Morning alerts are identical, the evening cases were made in a separate run and are not affected.
 - **Bug in my own tooling:** a waiting command matched its own name and never ended.
 - **Live:** version with Ask and Try it is online. Without a key on Vercel, Ask answers with matching pictures; typed frames work without AI.
+
+## Whole day online (Sunday 27 December, evening)
+- The site now shows the evening too, with the Proof page, the strip "this spot through the day" and the replay.
+- **Not finished, and shown as such:** 5 evening alerts miss one of their three checks because the free daily limit ran out (6 checks in all, one is a case without a site alert). They count as "can't tell" on the Today page and are left out of the test numbers.
+- **Decision:** the missing checks run with the same model and the same frozen instructions once the limit resets. Another model would be free tonight, but then the test would mix two models.
+- Saved answers and live Ask may use other Gemini models. They are not part of the test.
+- **Found in the browser check:** the replay clock text was overwritten when the timeline was redrawn, and the page was 20 px too wide on a tablet. Both fixed.
