@@ -172,3 +172,23 @@ def test_what_the_ai_read_is_kept_in_memory(monkeypatch):
 
 def test_bad_frame_input():
     assert "Please check" in typed("Person", "25:00")["error"] and "error" in typed("Person", battery=300) and "error" in typed("Person", place="moon")
+
+
+def test_search_shows_the_whole_time_not_only_the_start():
+    c = db.connect(site.DB)
+    r = ask.Desk(c, "real", {"layby": "Bus pull-in"}).search_pictures(zone="layby")
+    times = [x["time"] for x in r["shown"]]
+    assert len(times) == 12 and times == sorted(times) and times[0] < "10:55" and times[-1] > "17:00"
+    assert "vest" in " ".join(x["summary"] for x in r["shown"])
+
+
+def test_a_slow_model_does_not_keep_the_visitor_waiting(monkeypatch):
+    now = [1000.0]
+    calls = []
+
+    def slow(contents, config, purpose, ref="", model=None, tries=2):
+        calls.append((model, tries, config.http_options.timeout)); now[0] += tries * config.http_options.timeout / 1000
+        raise llm.AIOff("no answer from the model")
+    monkeypatch.setattr(ask.time, "time", lambda: now[0]); monkeypatch.setattr(llm, "call", slow)
+    r = put("Who wore yellow vests?")[1]
+    assert r["source"] == "search" and now[0] - 1000 <= ask.SECONDS, calls

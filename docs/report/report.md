@@ -96,7 +96,7 @@ I tuned the instructions on the morning only, then froze them. The evening was r
 - Some cases come from the same rules with lower limits, to have enough of them.
 - Not tested: night pictures, rain, snow, any other site, real emergencies.
 
-112 automatic tests cover the rest, for example that a truck is logged correctly and that an alert is raised at midnight.
+114 automatic tests cover the rest, for example that a truck is logged correctly and that an alert is raised at midnight.
 
 ## 7. Will it scale?
 

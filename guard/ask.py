@@ -6,7 +6,7 @@ from google.genai import types
 from guard import db, llm
 
 ROUNDS, SECONDS = 6, 45
-MODELS = ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.5-flash")          # each model has its own free daily limit, so the others are real backups
+MODELS = ("gemini-3.1-flash-lite", "gemini-3.5-flash-lite")          # each model has its own free daily limit, so the second one is a real backup
 KINDS = {"real": ["person", "car", "truck", "bus", "object"], "simulated": ["person", "car", "truck", "bus", "animal", "object", "smoke", "fire"]}
 
 SYSTEM = """You answer questions about one day of drone pictures of one property. Use only what the tools return.
@@ -14,7 +14,7 @@ SYSTEM = """You answer questions about one day of drone pictures of one property
 - search_pictures finds pictures by words, object, colour, place and time. count_things and list_stays give numbers from the index. list_alerts shows alerts and what the second look decided. was_visible says when a place could really be watched.
 - Never count or work out durations yourself. Use the numbers from the tools, written as digits.
 - Before you answer that something did not happen, call was_visible for that place and time.
-- For who, what or why questions about people or work, use search_pictures or list_alerts first.
+- For who, what or why questions about people or work, use search_pictures and list_alerts first. If the first search says little, search again with other words or times.
 - End by calling answer once, with one status:
   seen: the pictures show it. Give the ids of pictures that show it.
   not_seen: the place was watched for the whole time asked about, and it does not appear.
@@ -36,7 +36,7 @@ def tools(mode, zones):
     clock = lambda d: {"type": "string", "description": d + ", like 10:43"}
     times = {"from_time": clock("from"), "to_time": clock("to")}
     return [types.Tool(function_declarations=[
-        _tool("search_pictures", "Up to 12 pictures with their one-line summary, and how many match in all. Every filter is optional. words: search in the summaries.",
+        _tool("search_pictures", "Up to 12 pictures with their one-line summary, spread over the whole time, and how many match in all. Every filter is optional. words: search in the summaries.",
               {"words": {"type": "string"}, "kind": kind, "colour": {"type": "string"}, "zone": zone, **times}),
         _tool("count_things", "In how many pictures a kind of thing was found, the most at once, first and last time.", {"kind": kind, "zone": zone, **times}, ["kind"]),
         _tool("list_stays", "Things that stayed in one place: from, to, minutes. Longest first.", {"kind": kind, "zone": zone}),
@@ -53,8 +53,13 @@ class Desk:
         self.c, self.mode, self.zones, self.watch, self.said, self.steps = c, mode, zones, [], [], []
 
     def search_pictures(self, words=None, kind=None, colour=None, zone=None, from_time=None, to_time=None):
-        n, rows = db.search(self.c, self.mode, words or None, kind, colour, zone, from_time, to_time)
-        return {"found": n, "shown": [{"id": r["id"], "time": r["t"][11:16], "summary": r["summary"]} for r in rows]}
+        n, rows = db.search(self.c, self.mode, words or None, kind, colour, zone, from_time, to_time, limit=1000)
+        if len(rows) > 12:                                           # spread over the whole time, not only the first minutes; lines written by AI say more
+            ai = {r["id"] for r in self.c.execute("SELECT id FROM frames WHERE described_by = 'ai'")}
+            rich = [r for r in rows if r["id"] in ai]
+            rows = rich if len(rich) >= 12 else rows
+            rows = [rows[round(i * (len(rows) - 1) / 11)] for i in range(12)]
+        return {"found": n, "note": "shown is spread over the whole time" if n > 12 else "all are shown", "shown": [{"id": r["id"], "time": r["t"][11:16], "summary": r["summary"]} for r in rows]}
 
     def count_things(self, kind, zone=None, from_time=None, to_time=None):
         return db.count(self.c, self.mode, kind, zone, from_time, to_time)
@@ -122,27 +127,30 @@ def check(a, desk, question):
 
 def ask(question, c, mode, zones, history=(), models=MODELS, tries=2, wait=20):
     """-> {"status", "text", "frames", "steps", "seconds", "model"}. Raises llm.AIOff when no model can be used."""
-    off = None
+    off, end = None, time.time() + SECONDS * wait / 20                # one time budget for all models together: a visitor does not wait for ever
     for m in models:
         try:
-            return _ask(question, c, mode, zones, history, m, tries, wait)
+            return _ask(question, c, mode, zones, history, m, tries, wait, end)
         except llm.AIOff as e:
             off = e
     raise off or llm.AIOff("no model")
 
 
-def _ask(question, c, mode, zones, history, model, tries, wait):
+def _ask(question, c, mode, zones, history, model, tries, wait, end):
     t0, desk = time.time(), Desk(c, mode, zones)
     about = "The day is 7 March 2018. " + ("Two drones took one picture about every 8 seconds while they flew. " if mode == "real" else "Everything on this day is simulated: typed sentences instead of pictures. ")
     talk = "".join(f"Earlier question: {h['question'][:300]}\nEarlier answer: {h['text'][:400]}\n" for h in list(history)[-3:])
     contents = [types.Content(role="user", parts=[types.Part.from_text(text=f"{about}Places: {', '.join(zones.values())}.\n{talk}QUESTION: {json.dumps(question)}")])]
     decl, last_answer, refused = tools(mode, zones), None, 0
     for n in range(1, ROUNDS + 1):
-        last = n == ROUNDS or time.time() - t0 > (SECONDS - 12) * wait / 20
+        left = end - time.time()
+        if left < 10:
+            raise llm.AIOff("too slow")
+        last = n == ROUNDS or left < 12 * wait / 20
         r, info = llm.call(contents, types.GenerateContentConfig(
             system_instruction=SYSTEM, tools=decl, max_output_tokens=4000, thinking_config=types.ThinkingConfig(thinking_level="LOW"),
             tool_config=types.ToolConfig(function_calling_config=types.FunctionCallingConfig(mode="ANY", allowed_function_names=["answer"] if last else None)),
-            http_options=types.HttpOptions(timeout=wait * 1000), automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True)), "ask", question[:60], model, tries)
+            http_options=types.HttpOptions(timeout=int(min(wait, left) * 1000)), automatic_function_calling=types.AutomaticFunctionCallingConfig(disable=True)), "ask", question[:60], model, tries if left > 2 * wait else 1)
         fc = r.function_calls or []
         if not fc:
             break
