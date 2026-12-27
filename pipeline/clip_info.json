@@ -1,0 +1,21 @@
+{
+ "10-41-45": {"drone": "D1", "pictures": 69, "start_lat": 39.04927, "start_lon": -85.52832, "height_m": 30.8},
+ "10-46-42": {"drone": "D2", "pictures": 68, "start_lat": 39.04871, "start_lon": -85.52872, "height_m": 55.2},
+ "10-51-06": {"drone": "D1", "pictures": 50, "start_lat": 39.05034, "start_lon": -85.52853, "height_m": 60.1},
+ "10-56-04": {"drone": "D2", "pictures": 37, "start_lat": 39.04871, "start_lon": -85.52872, "height_m": 54.7},
+ "10-59-22": {"drone": "D1", "pictures": 69, "start_lat": 39.04958, "start_lon": -85.5282, "height_m": 40.4},
+ "11-04-10": {"drone": "D2", "pictures": 68, "start_lat": 39.04932, "start_lon": -85.5285, "height_m": 48.8},
+ "11-08-44": {"drone": "D1", "pictures": 25, "start_lat": 39.05069, "start_lon": -85.52861, "height_m": 63.2},
+ "11-12-59": {"drone": "D1", "pictures": 54, "start_lat": 39.0493, "start_lon": -85.5282, "height_m": 17.0},
+ "11-13-32": {"drone": "D2", "pictures": 64, "start_lat": 39.04866, "start_lon": -85.52846, "height_m": 50.9},
+ "16-56-12": {"drone": "D2", "pictures": 54, "start_lat": 39.04869, "start_lon": -85.52832, "height_m": 51.2},
+ "17-00-06": {"drone": "D1", "pictures": 34, "start_lat": 39.0504, "start_lon": -85.52986, "height_m": 61.6},
+ "17-07-29": {"drone": "D2", "pictures": 75, "start_lat": 39.0488, "start_lon": -85.52809, "height_m": 52.7},
+ "17-08-25": {"drone": "D1", "pictures": 59, "start_lat": 39.04933, "start_lon": -85.52821, "height_m": 46.6},
+ "17-18-00": {"drone": "D2", "pictures": 44, "start_lat": 39.04871, "start_lon": -85.52838, "height_m": 50.2},
+ "17-20-30": {"drone": "D1", "pictures": 5, "start_lat": 39.04916, "start_lon": -85.52765, "height_m": 47.3},
+ "17-21-26": {"drone": "D1", "pictures": 70, "start_lat": 39.04938, "start_lon": -85.52798, "height_m": 88.3},
+ "17-24-15": {"drone": "D2", "pictures": 10, "start_lat": 39.04909, "start_lon": -85.52786, "height_m": 27.3},
+ "17-30-01": {"drone": "D2", "pictures": 58, "start_lat": 39.04901, "start_lon": -85.5278, "height_m": 26.1},
+ "17-34-57": {"drone": "D1", "pictures": 1, "start_lat": 39.04942, "start_lon": -85.5282, "height_m": 71.1}
+}
