@@ -1,0 +1,146 @@
+{
+ "people_stay@D2-165718#near/2636": {
+  "id": "N01",
+  "label": "B",
+  "note": "Different people walking along the road, nobody stays",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "people_stay@D2-165915/1832": {
+  "id": "A01",
+  "label": "B",
+  "note": "Road crew: yellow vests, helmets, cones, digging",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "vehicle_stays@D2-165915/1532": {
+  "id": "A02",
+  "label": "B",
+  "note": "Stone structure on the lawn, not a vehicle",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "vehicle_stays@D2-165915/1644": {
+  "id": "A03",
+  "label": "B",
+  "note": "White pickup of the road crew, next to their cones",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "people_stay@D2-170038/1444": {
+  "id": "A04",
+  "label": "B",
+  "note": "Different people walking past on the pavement",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "person_still@D2-170112/3198": {
+  "id": "A05",
+  "label": "B",
+  "note": "Red fire hydrant",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "person_still@D2-170227#near/593": {
+  "id": "N09",
+  "label": "B",
+  "note": "People waiting at the bus station, a bus is there",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "vehicle_stays@D2-170729/2773": {
+  "id": "A06",
+  "label": "B",
+  "note": "Pickup of the road crew, workers in vests at the back",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "people_stay@D2-170917/1846": {
+  "id": "A07",
+  "label": "B",
+  "note": "Same road crew still working",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "vehicle_stays@D2-170959/1425": {
+  "id": "A08",
+  "label": "B",
+  "note": "Close call: two cars one after the other. The dark car was there about 9 minutes and left; the silver one came about a minute before",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "person_still@D2-171147#near/831": {
+  "id": "N18",
+  "label": "B",
+  "note": "People at the bus station door with luggage",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "person_still@D2-171254/3434": {
+  "id": "A09",
+  "label": "B",
+  "note": "Red fire hydrant",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "vehicle_stays@D2-171931/2604": {
+  "id": "A10",
+  "label": "B",
+  "note": "Close call: pickup in the no-parking loop, but workers in vests are at it and cones are in the back",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "people_stay@D1-172331#near/3201": {
+  "id": "N27",
+  "label": "B",
+  "note": "Person standing next to a car in the car park for about a minute",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "people_stay@D1-172609/2501": {
+  "id": "A13",
+  "label": "B",
+  "note": "Road crew setting out cones and working",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "vehicle_stays@D1-172617/2525": {
+  "id": "A14",
+  "label": "B",
+  "note": "Pickup of the road crew, cones and workers beside it",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "people_stay@D1-172651/2513": {
+  "id": "A15",
+  "label": "B",
+  "note": "Different people walking past on the pavement",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "person_still@D1-172938#near/3207": {
+  "id": "N35",
+  "label": "B",
+  "note": "Road crew working behind cones",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "people_stay@D2-173321/1640": {
+  "id": "A16",
+  "label": "B",
+  "note": "People at a car that has just stopped, others walking past",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "vehicle_stays@D2-173402/1900": {
+  "id": "A17",
+  "label": "B",
+  "note": "Stone structure on the lawn, not a vehicle",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "person_still@D2-173616/2014": {
+  "id": "A18",
+  "label": "B",
+  "note": "Road crew standing by their pickup",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "people_stay@D2-173616/1988": {
+  "id": "A19",
+  "label": "B",
+  "note": "Same road crew by their pickup",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "person_still@D2-173658/2005": {
+  "id": "A20",
+  "label": "B",
+  "note": "Road crew standing by their pickup",
+  "by": "proposed by Claude, not yet checked by the user"
+ },
+ "vehicle_stays@D2-173731#near/1797": {
+  "id": "N45",
+  "label": "B",
+  "note": "Cars stopping for about a minute, people getting in or out",
+  "by": "proposed by Claude, not yet checked by the user"
+ }
+}
