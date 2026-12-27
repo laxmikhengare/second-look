@@ -49,3 +49,12 @@ Format: time (IST) · what we wanted · what happened · what was wrong · what 
 - **14:47 · Third try, two runs per scene: 3.5 Flash-Lite 12 of 12, 3.1 Flash-Lite 12 of 12.** The plan asked for three runs each; two were done to save free quota. These scenes were used to fix the prompt, so this is a go/no-go check, NOT an accuracy number. Passing "grass" is partly the new code limit. Seen by eye: 3.1 wrote "the driver is not present", which the picture cannot show.
 - **Free tier reality:** 19 of 77 calls to 3.5 Flash-Lite and 3 of 36 to 3.1 Flash-Lite were refused as busy. Typical answer 5 to 6 s per call. Cost 0; at paid prices this whole test would have been about $0.17.
 - **Proposed (D3):** 3.5 Flash-Lite, with 3.1 Flash-Lite as backup when it is busy.
+
+## 27 December, Phase 1: the index
+
+- **All 914 pictures** detected and lined up: 841 placed on the map (92%). 21 of the unplaced morning pictures were checked by eye: sky, take-off, landing, or other buildings. Evening pictures were not opened.
+- **15:10 · Index built** (SQLite). "Was the entrance watched at 14:00?" answers with the gap 11:21:27 to 16:56:12. The plan said 11:22; the difference is that this counts only pictures good enough to judge people.
+- **Bugs found while building:** two pictures of one tiny clip fall in the same second and got the same id (second one now ends in "b"). The detector drew a giant "vehicle" over an empty driveway; boxes longer than about 15 m are now dropped (88 boxes).
+- **Hosting proven:** one-line page public on Vercel, full-text search works there, private files give 404. Side effect: linking the project connected the GitHub repo to Vercel automatically.
+- **Picture descriptions, version 1 → 2 (prompt changed by Claude Code after reading 10 results).** Version 1 was true but useless: for the road-crew picture it wrote "a few people walking near the entrance" and it called people "staff members". Version 2 is told to lead with what is unusual, gets the place names, and may not say who people are. Same 10 pictures: the crew is now named in all 4 pictures that show it at work. Remaining mistakes seen: people counts differ by one or two, and one dark pickup was called white.
+- **Model for descriptions:** 3.1 Flash-Lite; same quality on these 10 and not refused as busy, and it keeps the free quota of 3.5 Flash-Lite for the second look.
