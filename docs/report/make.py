@@ -24,6 +24,9 @@ def results():
     e = r["evening"]; missing = [x for x in e["rows"] if len(x["runs"]) < 3 and not x["showcase"]]
     if missing:
         out += ["", f"**Not finished:** {len(missing)} more evening cases still miss one of their three checks and are not counted, because the free daily limit ran out."]
+    third = [x for x in e["rows"] if x.get("third_by")]
+    if third:
+        out += ["", f"**Two models:** {len(third)} of the {3 * e['all']} evening checks were made by Claude Opus 5.6, because Gemini's free daily limit ran out. It did the third check of {len(third)} cases the next day, with the same instructions and limits. By then the first two answers were known."]
     return "\n".join(out)
 
 

@@ -101,7 +101,7 @@ I tuned the instructions on the morning only, then froze them. The evening was r
 - Some cases come from the same rules with lower limits, to have enough of them.
 - Not tested: night pictures, rain, snow, any other site, real emergencies.
 
-114 automatic tests cover the rest, for example that a truck is logged correctly and that an alert is raised at midnight.
+116 automatic tests cover the rest, for example that a truck is logged correctly and that an alert is raised at midnight.
 
 ## 7. Will it scale?
 
@@ -112,7 +112,7 @@ Measured on this footage: a flying drone gives about 450 pictures an hour and ra
 | Describing every picture | about $0.80 |
 | Second looks, three per alert | about $0.35 |
 
-I paid nothing, because everything ran on the free tier. The describing cost follows the *video*, the second look follows the *alerts*. The first saving is to describe a picture only when something changed.
+I paid $0.36, for the six checks that Claude did. Everything else ran on Gemini's free tier. The describing cost follows the *video*, the second look follows the *alerts*. The first saving is to describe a picture only when something changed.
 
 Finding people took about 0.9 seconds per picture on my laptop. One such machine keeps up with about 8 drones in the air at this picture rate.
 
@@ -133,13 +133,13 @@ Finding people took about 0.9 seconds per picture on my laptop. One such machine
 - **What I decided:** the free Gemini tier instead of a paid model, the house rules, no guard interview and no claim of one, approval of all labels, and going online.
 - **Inside the product**, Gemini 3.5 Flash-Lite judges alerts and Gemini 3.1 Flash-Lite describes pictures.
 
-**Where I went against the plan.** The plan written with Claude used a paid Claude model for the second look. I chose Gemini's free tier instead. Before we relied on it, we tested it on six real scenes. In the first try it got 4 of 6 right and wrongly stopped the pickup alert, because it guessed the time from pictures. We changed the instructions and added a limit in code, and it then passed 12 of 12 runs. The cost of my choice was a limit of 500 calls a day, which left some evening checks unfinished.
+**Where I went against the plan.** The plan written with Claude used a paid Claude model for the second look. I chose Gemini's free tier instead. Before we relied on it, we tested it on six real scenes. In the first try it got 4 of 6 right and wrongly stopped the pickup alert, because it guessed the time from pictures. We changed the instructions and added a limit in code, and it then passed 12 of 12 runs. The cost of my choice was a limit of 500 calls a day, which left six evening checks open. Claude Opus 5.6 did those six on the last day, for $0.36.
 
 ## 9. What I learned and what comes next
 
 I learned that the AI model is only one part of the system. The rules, the memory of each place and the limits in code matter as much. What surprised me was that the detector took a fire hydrant for a person, and only a closer look settled it.
 
-I also learned that a good number can hide a gap. In the 15 finished evening cases, the system stopped 12 false alarms, sent 1 to a person and said "can't tell" for 2. But none of them was a real threat, so I still cannot say how often it would stop a real one.
+I also learned that a good number can hide a gap. In the 20 evening cases, the system stopped 16 false alarms, sent 1 to a person and said "can't tell" for 3. But none of them was a real threat, so I still cannot say how often it would stop a real one.
 
 Next time I would include acted real incidents from the start. I would label the cases myself before seeing any AI suggestion. I would also check the free limits before planning the tests.
 

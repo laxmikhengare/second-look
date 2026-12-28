@@ -13,3 +13,5 @@ requirements-dev.txt
 **/__pycache__
 data/guard.db
 data/*.tmp
+.code-review-graph
+.pytest_cache

@@ -48,13 +48,13 @@ The instructions were tuned on the morning, then frozen. The evening is the test
 
 | | False alarms | Stopped | Can't tell | Sent to a person |
 |---|---|---|---|---|
-| Evening (test) | 15 | 12 | 2 | 1 |
+| Evening (test) | 20 | 16 | 3 | 1 |
 | Morning (tuning) | 12 | 10 | 1 | 1 |
 
 **Limits of this test**
 
 - No evening case was a real alert, so it is unknown how often a real one would be wrongly stopped.
-- Five more evening cases are unfinished and not counted, because the free AI limit ran out.
+- 6 of the 72 evening checks were made by Claude Opus 5.6, because Gemini's free daily limit ran out. Same instructions and limits, but the first two answers of those cases were known by then.
 - The labels were proposed by an AI, then checked and approved by the author.
 - Night pictures, bad weather and other sites were not tested.
 
@@ -98,4 +98,4 @@ Run the tests:
 
 - Footage: [MEVA dataset](https://mevadata.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), filmed with actors. Pictures were made smaller, with boxes and labels added.
 - The telemetry, the house rules and the typed day and night are simulated.
-- Built with the help of Claude Code. Gemini is the model inside the product.
+- Built with the help of Claude Code. Gemini is the model inside the product; six evening checks were made by Claude.

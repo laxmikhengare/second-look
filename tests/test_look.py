@@ -96,3 +96,23 @@ def test_bad_tool_input_is_a_friendly_error(world):
 @pytest.mark.parametrize("v,out", [(["stop"] * 3, "stop"), (["send", "send", "cant_tell"], "send"), (["stop", "stop", "send"], "cant_tell"), (["send", "send", "stop"], "cant_tell"), (["cant_tell"] * 3, "cant_tell"), (["stop"], "stop"), (["stop", "stop"], "cant_tell")])
 def test_three_runs(v, out):
     assert look.decide(v) == out
+
+
+def test_claude_gets_the_same_check(monkeypatch, world):
+    """the translator of eval/claude_check.py: same instructions and tools, results linked to their call, and earlier messages never change"""
+    from eval.claude_check import LAST, caller
+    alert, pics = world
+    turns = [[ZOOM]] * (look.ROUNDS - 1) + [[V()]]
+    sent = []
+
+    def create(**k):
+        sent.append(k)
+        return O(content=[O(type="tool_use", id=f"t{len(sent)}", name=n, input=a) for n, a in turns[len(sent) - 1]], usage=O(input_tokens=1000, output_tokens=100), stop_reason="tool_use")
+    monkeypatch.setattr(llm, "call", caller(O(messages=O(create=create))))
+    r = look.run(alert, pics, SITE, lambda *a: "visible", lambda *a: "history")
+    assert r["verdict"] == "stop" and r["calls"] == look.ROUNDS and r["paid_price_usd"] == round(look.ROUNDS * 0.006, 5)
+    assert sent[0]["system"] == look.SYSTEM and [t["name"] for t in sent[0]["tools"]] == [t["name"] for t in look.TOOLS]
+    for a, b in zip(sent, sent[1:]):
+        assert b["messages"][:len(a["messages"])] == a["messages"]
+        assert b["messages"][-1]["content"][0]["tool_use_id"] == b["messages"][-2]["content"][0].id and b["messages"][-1]["content"][0]["content"][1]["type"] == "image"
+    assert [m["content"][-1].get("text") == LAST for m in (s["messages"][-1] for s in sent)] == [False] * (look.ROUNDS - 1) + [True]

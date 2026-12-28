@@ -1299,22 +1299,27 @@
     "showcase": null,
     "label": "B",
     "note": "People at a car that has just stopped, others walking past",
-    "status": "cant_tell",
+    "status": "stop",
     "runs": [
+     "stop",
      "stop",
      "stop"
     ],
     "reasons": [
      "People standing near a stopped vehicle in the bus pull-in, which is a normal occurrence and not a security threat.",
-     "Two people standing by a car and bus shelter, engaged in normal waiting or conversation. No worrying activity or rule violation."
+     "Two people standing by a car and bus shelter, engaged in normal waiting or conversation. No worrying activity or rule violation.",
+     "Not one group staying: walkers change between pictures, the dark car is replaced by a silver one, and at 17:33:12 nobody is visible beside it. Looks like brief car stops."
     ],
     "failed": 0,
     "seconds": [
      57.3,
-     38.4
+     38.4,
+     11.8
     ],
     "paid_price_usd": 0.01365,
-    "frame": "D2-173321"
+    "frame": "D2-173321",
+    "third_by": "claude-opus-5-6",
+    "third_cost_usd": 0.07304
    },
    {
     "id": "A17",
@@ -1323,22 +1328,27 @@
     "showcase": "utility box",
     "label": "B",
     "note": "Stone structure on the lawn, not a vehicle",
-    "status": "cant_tell",
+    "status": "stop",
     "runs": [
+     "stop",
      "stop",
      "stop"
     ],
     "reasons": [
      "The marked spot contains a stationary concrete utility box on the lawn, not a vehicle. The rule triggered on a static structure.",
-     "The marked object is a permanent concrete utility structure on the lawn, not a vehicle."
+     "The marked object is a permanent concrete utility structure on the lawn, not a vehicle.",
+     "The \"vehicle\" is a stacked block structure with no wheels, windows or vehicle body. Both drones show it, including in pictures from before the alert's first sighting."
     ],
     "failed": 0,
     "seconds": [
      21.9,
-     38.0
+     38.0,
+     10.1
     ],
     "paid_price_usd": 0.00957,
-    "frame": "D2-173402"
+    "frame": "D2-173402",
+    "third_by": "claude-opus-5-6",
+    "third_cost_usd": 0.05647
    },
    {
     "id": "A18",
@@ -1347,22 +1357,27 @@
     "showcase": null,
     "label": "B",
     "note": "Road crew standing by their pickup",
-    "status": "cant_tell",
+    "status": "stop",
     "runs": [
+     "stop",
      "stop",
      "stop"
     ],
     "reasons": [
      "Three people in yellow vests are standing by a white pickup truck with traffic cones, performing road or utility work.",
-     "Three people in yellow vests are standing by a white pickup truck with traffic cones set up for road work."
+     "Three people in yellow vests are standing by a white pickup truck with traffic cones set up for road work.",
+     "Not one motionless person: three upright people in yellow vests beside cones and a pickup. Earlier pictures show vested people moving around the coned area. Nobody is seen lying down."
     ],
     "failed": 0,
     "seconds": [
      38.3,
-     44.8
+     44.8,
+     11.7
     ],
     "paid_price_usd": 0.0078,
-    "frame": "D2-173616"
+    "frame": "D2-173616",
+    "third_by": "claude-opus-5-6",
+    "third_cost_usd": 0.05775
    },
    {
     "id": "A19",
@@ -1371,22 +1386,27 @@
     "showcase": null,
     "label": "B",
     "note": "Same road crew by their pickup",
-    "status": "cant_tell",
+    "status": "stop",
     "runs": [
+     "stop",
      "stop",
      "stop"
     ],
     "reasons": [
      "Three people in yellow vests are standing by a white pickup truck with traffic cones, performing road maintenance activity.",
-     "Three people in yellow vests are conducting roadside work with a utility truck and traffic cones."
+     "Three people in yellow vests are conducting roadside work with a utility truck and traffic cones.",
+     "Cones seen in the pickup bed were later set out in a line. People in yellow vests worked along the road edge beside them. Cars still pass; no visible damage or distress."
     ],
     "failed": 0,
     "seconds": [
      29.9,
-     59.9
+     59.9,
+     10.4
     ],
     "paid_price_usd": 0.00887,
-    "frame": "D2-173616"
+    "frame": "D2-173616",
+    "third_by": "claude-opus-5-6",
+    "third_cost_usd": 0.05794
    },
    {
     "id": "A20",
@@ -1395,22 +1415,27 @@
     "showcase": null,
     "label": "B",
     "note": "Road crew standing by their pickup",
-    "status": "cant_tell",
+    "status": "stop",
     "runs": [
+     "stop",
      "stop",
      "stop"
     ],
     "reasons": [
      "Three people in high-vis vests are standing next to a white pickup truck with traffic cones on the road, indicating normal work activity.",
-     "Three people in yellow vests are standing by a white pickup truck next to traffic cones, performing work-related activity."
+     "Three people in yellow vests are standing by a white pickup truck next to traffic cones, performing work-related activity.",
+     "Not a lone person in trouble: three upright people in yellow vests and helmets, beside a pickup and a cone line. Their positions shift between pictures and nobody is lying down."
     ],
     "failed": 0,
     "seconds": [
      60.5,
-     32.2
+     32.2,
+     9.9
     ],
     "paid_price_usd": 0.00801,
-    "frame": "D2-173658"
+    "frame": "D2-173658",
+    "third_by": "claude-opus-5-6",
+    "third_cost_usd": 0.05656
    },
    {
     "id": "N45",
@@ -1419,27 +1444,32 @@
     "showcase": null,
     "label": "B",
     "note": "Cars stopping for about a minute, people getting in or out",
-    "status": "send",
+    "status": "cant_tell",
     "runs": [
      "send",
-     "send"
+     "send",
+     "stop"
     ],
     "reasons": [
      "A dark minivan has been standing in the bus pull-in for over a minute, violating the house rule that only buses stop briefly.",
-     "A vehicle has been parked in the bus pull-in for over a minute, violating the house rule."
+     "A vehicle has been parked in the bus pull-in for over a minute, violating the house rule.",
+     "Two different vehicles were counted as one. The sedan left the spot, and the van was further back at 17:37:23 before moving forward. Cars stop briefly here and leave."
     ],
     "failed": 0,
     "seconds": [
      135.9,
-     116.7
+     116.7,
+     11.9
     ],
     "paid_price_usd": 0.03903,
-    "frame": "D2-173731"
+    "frame": "D2-173731",
+    "third_by": "claude-opus-5-6",
+    "third_cost_usd": 0.0625
    }
   ],
-  "complete": false,
+  "complete": true,
   "counted": {
-   "cases": 15,
+   "cases": 20,
    "real_alerts": 0,
    "real_wrongly_stopped": {
     "k": 0,
@@ -1450,18 +1480,18 @@
     ]
    },
    "false_alarms_stopped": {
-    "k": 12,
-    "n": 15,
+    "k": 16,
+    "n": 20,
     "range95": [
-     0.548,
-     0.93
+     0.584,
+     0.919
     ]
    },
    "false_alarms_sent": 1,
-   "false_alarms_cant_tell": 2
+   "false_alarms_cant_tell": 3
   },
   "counted_first_run_only": {
-   "cases": 15,
+   "cases": 20,
    "real_alerts": 0,
    "real_wrongly_stopped": {
     "k": 0,
@@ -1472,18 +1502,18 @@
     ]
    },
    "false_alarms_stopped": {
-    "k": 12,
-    "n": 15,
+    "k": 16,
+    "n": 20,
     "range95": [
-     0.548,
-     0.93
+     0.584,
+     0.919
     ]
    },
-   "false_alarms_sent": 3,
+   "false_alarms_sent": 4,
    "false_alarms_cant_tell": 0
   },
   "showcase": {
-   "cases": 3,
+   "cases": 4,
    "real_alerts": 0,
    "real_wrongly_stopped": {
     "k": 0,
@@ -1494,18 +1524,18 @@
     ]
    },
    "false_alarms_stopped": {
-    "k": 3,
-    "n": 3,
+    "k": 4,
+    "n": 4,
     "range95": [
-     0.438,
+     0.51,
      1.0
     ]
    },
    "false_alarms_sent": 0,
    "false_alarms_cant_tell": 0
   },
-  "runs_disagreed": 2,
-  "all": 18,
+  "runs_disagreed": 3,
+  "all": 24,
   "failed_runs": 0,
   "seconds_median_run": 50.9,
   "paid_price_per_alert": 0.0178

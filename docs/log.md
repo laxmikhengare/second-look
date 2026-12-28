@@ -2,15 +2,9 @@
 
 Everything here really happened. The report and the video may use it.
 
-**The user's own prompts, word for word:**
+**How it started** (written on 28 December, a summary of the first messages and not their exact words):
 
-1. "yes understand everything deeply and get back to me what you understood"
-2. "bro this is very important I have to get this job so we have to build the best thing understood do research and get back to me what the company wants reesearch about the company and see the review of the people who have submitted the assignment and got hired"
-3. "now in simple language explain me waht they have said in this" *(the assignment PDF)*
-4. "and what you think we should that will help me qualify this round easily"
-5. "1.today 5 pm ist 2.we can use anthropic I have 5$ credit in that 3.You only give me the best idea"
-6. "create a excrutitating detailed plan if I put that in any random chat of claude code it should know everything you know and what to build exactly end to end prod level so I can qualify in the assesment"
-7. The four working rules in section 1.
+I gave Claude Code the assignment and asked it to understand everything deeply, then to research the company and what others had submitted. Then I asked for the one best idea. It proposed this one and I went with it: simple rules raise too many false alarms, so an AI looks at every alert again, shows why it stopped it, and says "can't tell" when the pictures do not settle it. I asked for a full plan before any code.
 
 **What happened on 26 December:**
 
@@ -122,3 +116,13 @@ Format: time (IST) · what we wanted · what happened · what was wrong · what 
 - **All pages clicked through on the live site** by a script in a real browser: 46 alerts, search, ask, typed frames, proof, replay, phone width. Everything worked, except that a request hung a few times and the page then waited for ever. 151 later requests did not repeat it, so the cause is not proven; it looks like short network drops on this laptop. **Change:** the page now stops a hanging request after 6 seconds and sends it once more.
 - **"What objects were in the video?"** gave only matching pictures when the free AI limit was used up. Now code counts the answer from the index and says that the AI is resting. The same for "What did you stop today, and why?".
 - **Saved answer for "Who was working in the bus pull-in?":** copied word for word from a real live answer (28 December, shortly after midnight). The suggested question about the grass was taken off the page until it has a real answer.
+
+## 28 December: the six open checks
+
+- **User decision: finish them with Claude** on the user's own Anthropic key, instead of waiting for Gemini's free limit. This changes the decision of 27 December to keep one model, so the page, the report and the README say it.
+- **How:** `eval/claude_check.py` translates the calls. The frozen instructions, tools and limits in `guard/look.py` did not change. The live version was fetched back from the host, and every file matched it.
+- **Result:** 6 checks by Claude Opus 5.6, $0.36, none failed. Five alerts are now stopped with three of three. N45 is "can't tell", because two checks said "send" and one said "stop". Evening test: 16 of 20 false alarms stopped, 3 can't tell, 1 sent.
+- **Weak points:** the first two answers were known before these runs, and Claude also proposed the labels.
+- **Checked by eye** (Claude Code): the pictures show what the six answers say.
+- **The first messages were replaced** at the top of this log with a summary, at the user's wish. The exact words are in the git history.
+- **The idea as a prompt:** the Proof page also shows the idea in the user's own words, written on 28 December after the build. It is not one of the original messages, and the page says so.
